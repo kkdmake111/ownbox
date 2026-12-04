@@ -554,7 +554,7 @@
           <h3>Набираем 3 блогеров в пилот</h3>
           <p>Первые запуски делаем на особых условиях. Взамен просим честный отзыв и разрешение показать кейс.</p>
         </div>
-        <div><a class="btn btn-solid js-wa" href="#">Записаться в пилот</a></div>
+        <div><a class="btn btn-solid js-wa" data-wa="pilot" href="#">Записаться в пилот</a></div>
       </div>
     </div>
   </div>
@@ -579,7 +579,7 @@
     <h2>Хватит рекламировать чужое</h2>
     <p class="lead">Напиши нам: за 15 минут посчитаем, сколько может заработать твой товар.</p>
     <div class="cta-row">
-      <a class="btn btn-solid js-wa" href="#"><svg aria-hidden="true"><use href="#i-msg"/></svg>Написать в WhatsApp</a>
+      <a class="btn btn-solid js-wa" data-wa="final" href="#"><svg aria-hidden="true"><use href="#i-msg"/></svg>Написать в WhatsApp</a>
     </div>
   </div>
 </section>
@@ -608,7 +608,7 @@
     a.target = "_blank"; a.rel = "noopener";
     // Goal: WhatsApp click. Location = the section the button sits in (or data-wa).
     a.addEventListener("click", function () {
-      var sec = a.closest("[id]");
+      var sec = a.closest("section[id]");
       var where = a.getAttribute("data-wa") || (a.closest(".sticky-cta") ? "sticky" : a.closest("header") ? "header" : sec ? sec.id : "page");
       try {
         // Custom event: shown in Vercel Analytics → Events (Pro plan and up)
