@@ -4,7 +4,7 @@
   frontend-design (anthropics/skills), Impeccable (pbakaus/impeccable, craft-floor),
   Taste Skill (Leonxlnx/taste-skill), emil-design-eng (emilkowalski/skills).
   3D: three.js r169 (/vendor), шрифты Playfair Display и Source Serif 4 (/fonts): всё отдаётся с нашего домена.
-  Аналитика: Vercel Web Analytics, цель whatsapp_click.
+  Аналитика: Vercel Web Analytics, загружается из /consent.js только после согласия; цель whatsapp_click.
   Контакт: WhatsApp +7 777 776 69 17 (переменная WHATSAPP в конце файла).
 -->
 <html lang="ru">
@@ -19,6 +19,7 @@
 <meta property="og:image" content="https://ownbox-kz.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Логотип Ownbox и подпись «Твоё имя на коробке»">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15171E">
 <meta name="color-scheme" content="dark">
@@ -34,7 +35,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="modulepreload" href="/vendor/three.module.min.js">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/consent.js"></script>
 <style>
   :root{
     /* Palette: true black ground, smoke greys, paper for the one light chapter */
@@ -309,10 +310,30 @@
   footer .legal a:hover,footer .legal a:focus-visible{color:var(--white)}
   footer .kaspi{flex-basis:100%;font-size:15px;line-height:1.5;color:#A9AEC4;max-width:60em}
 
+  footer .legal button{background:none;border:0;padding:0;font:inherit;color:#A9AEC4;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#3F4556;cursor:pointer}
+  footer .legal button:hover,footer .legal button:focus-visible{color:var(--white)}
+  footer .req{flex-basis:100%;font-size:15px;line-height:1.5;color:#A9AEC4}
+  footer .req .ph{border-bottom:1px dashed #8C92AC;color:var(--silver)}
+  /* Skip link, consent line under WhatsApp buttons, price transparency */
+  .skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--orange);color:var(--black);padding:12px 18px;font-weight:600;text-decoration:none;border-radius:2px}
+  .skip:focus{top:12px;outline:2px solid var(--white);outline-offset:2px}
+  main:focus{outline:none}
+  .agree{font-size:15px;line-height:1.5;color:var(--ash);margin-top:14px;max-width:36em}
+  .agree a{color:var(--silver)}
+  .final .agree{margin:18px auto 0}
+  .fees{margin-top:28px;border:1px solid var(--ash-line);padding:28px 30px;background:var(--smoke)}
+  .fees h3{font:700 23px/1.25 var(--display);margin-bottom:6px}
+  .fees>p{color:var(--silver)}
+  .fees ul{list-style:none;margin-top:16px;display:grid;gap:12px}
+  .fees li{color:#E9EAF2;padding-left:18px;position:relative}
+  .fees li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;background:var(--orange);border-radius:50%}
+  .fees li b{color:var(--white)}
+  @media(max-width:600px){.fees{padding:22px 20px}}
+
   /* Mobile sticky CTA after the first screen */
   .sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:none}
   .sticky-cta .btn{width:100%;box-shadow:0 12px 30px -8px rgba(3,8,20,.75)}
-  @media(max-width:900px){.sticky-cta{display:block;transform:translateY(130%);transition:transform 250ms var(--ease-out)}.sticky-cta.show{transform:none}}
+  @media(max-width:900px){html{scroll-padding-top:84px;scroll-padding-bottom:96px}.sticky-cta{display:block;visibility:hidden;transform:translateY(130%);transition:transform 250ms var(--ease-out),visibility 0s linear 250ms}.sticky-cta.show{visibility:visible;transform:none;transition:transform 250ms var(--ease-out)}}
 
   /* Reduced motion: fewer and gentler, not zero (emil) */
   @media (prefers-reduced-motion:reduce){
@@ -327,6 +348,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Перейти к содержанию</a>
 <div class="grain" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -355,7 +377,7 @@
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
 <section class="hero" id="hero">
   <div class="hero-stage">
@@ -364,9 +386,10 @@
       <h1>Твоё <em>имя</em> на коробке</h1>
       <p class="lead">Запускаем твой товар на Kaspi под твоим брендом: находим производителя, делаем упаковку и магазин. Партию закупаем, когда подписчики уже оформили предзаказ.</p>
       <div class="cta-row">
-        <a class="btn btn-solid js-wa" href="#"><svg aria-hidden="true"><use href="#i-msg"/></svg>Получить расчёт за 15 минут</a>
+        <a class="btn btn-solid js-wa" href="#"><svg aria-hidden="true"><use href="#i-msg"/></svg>Получить расчёт</a>
         <a class="btn btn-line" href="#how">Как это работает</a>
       </div>
+      <p class="agree">Кнопка откроет WhatsApp. Пиши, если тебе есть 18 лет. Данные из переписки обрабатываем по <a href="/privacy.html">политике конфиденциальности</a>.</p>
     </div>
     <div class="scene3d" id="scene">
       <div class="fallback" aria-hidden="true">
@@ -405,7 +428,7 @@
 <section id="how" style="padding-bottom:0">
   <div class="wrap">
     <h2>4 шага от сторис до Kaspi</h2>
-    <p class="lead">От первого созвона до магазина на Kaspi обычно проходит 6–8 недель.</p>
+    <p class="lead">По плану от первого созвона до магазина на Kaspi проходит 6–8 недель. Срок зависит от производителя и от того, когда Kaspi подключит магазин.</p>
   </div>
   <div class="film">
     <ol class="frames">
@@ -520,7 +543,7 @@
           <li>Выбираешь товар из готовых вариантов</li>
           <li>Утверждаешь название и упаковку</li>
           <li>Рассказываешь о товаре в своём блоге</li>
-          <li>Получаешь прибыль с каждой продажи</li>
+          <li>Получаешь выручку от Kaspi на свой счёт</li>
         </ul>
       </div>
     </div>
@@ -544,7 +567,7 @@
         <p class="kind">Основной пакет</p>
         <div class="perf" aria-hidden="true"></div>
         <div class="price num">от 300 000 ₸</div>
-        <div class="note">Плюс процент с продаж</div>
+        <div class="note">Плюс 7% с выручки товара в течение 12 месяцев</div>
         <ul><li>Всё из Test Drive</li><li>Название и упаковка</li><li>Предзаказ и сценарии сторис</li><li>Первая партия и отправка заказов</li><li>Магазин на Kaspi</li></ul>
       </article>
       <article class="ticket">
@@ -552,9 +575,21 @@
         <p class="kind">Когда товар уже продаётся</p>
         <div class="perf" aria-hidden="true"></div>
         <div class="price num">от 100 000 ₸</div>
-        <div class="note">В месяц или процент с продаж</div>
+        <div class="note">В месяц или процент с продаж, на выбор</div>
         <ul><li>Ведение магазина на Kaspi</li><li>Повторные партии</li><li>Новые товары в линейке</li><li>Отчёты и аналитика</li></ul>
       </article>
+    </div>
+    <div class="fees">
+      <h3>Что ещё оплачивается и кому</h3>
+      <p>«От» значит, что точную сумму мы называем письменно до оплаты, и после подписания она не меняется без твоего согласия. Нам ты платишь только цену пакета, а в Launch ещё 7% с выручки. Остальные расходы идут не нам:</p>
+      <ul>
+        <li><b>Закупка партии</b> оплачивается по счёту производителя из денег предзаказа. Счёт показываем тебе.</li>
+        <li><b>Комиссию и доставку Kaspi</b> маркетплейс удерживает с каждой продажи. Ставка зависит от категории товара.</li>
+        <li><b>Пошлины за товарный знак</b> ты платишь напрямую в НИИС (Казпатент).</li>
+        <li><b>Налоги</b> со своей выручки платит ИП по своему налоговому режиму.</li>
+        <li><b>Первичный расчёт в WhatsApp</b> бесплатный и ни к чему не обязывает.</li>
+      </ul>
+      <p style="margin-top:14px">Условия возврата денег описаны на странице <a href="/refund.html">«Возврат»</a>.</p>
     </div>
   </div>
 </section>
@@ -575,7 +610,7 @@
       <div class="card spot">
         <div>
           <h3>Набираем 3 блогеров в пилот</h3>
-          <p>Первые запуски делаем на особых условиях. Взамен просим честный отзыв и разрешение показать кейс.</p>
+          <p>Цену для участников пилота называем на созвоне и фиксируем в договоре. Взамен просим честный отзыв и разрешение показать кейс. Отзыв публикуем с пометкой, что запуск был в пилоте.</p>
         </div>
         <div><a class="btn btn-solid js-wa" data-wa="pilot" href="#">Записаться в пилот</a></div>
       </div>
@@ -602,10 +637,10 @@
           <p>Для Test Drive есть <a href="/offer.html">публичная оферта</a>, для Launch и Scale подписываем отдельный договор до начала работ.</p>
         </div>
       </details>
-      <details><summary>Нужно ли вкладывать свои деньги в товар?<span class="pm" aria-hidden="true"></span></summary><p>На старте нет: партию закупаем на деньги предзаказа. Оплачиваются только наши услуги по выбранному пакету.</p></details>
+      <details><summary>Нужно ли вкладывать свои деньги в товар?<span class="pm" aria-hidden="true"></span></summary><p>В закупку партии — нет: её оплачиваем деньгами предзаказа. Ты платишь за наш пакет и пошлины за товарный знак, а налоги с выручки платит твоё ИП. Полный список расходов есть в блоке <a href="#packages">«Пакеты и цены»</a>.</p></details>
       <details><summary>Что, если предзаказов будет мало?<span class="pm" aria-hidden="true"></span></summary><p>О пороге договариваемся заранее. Если его не набрали, возвращаем покупателям деньги и пробуем другой товар. Деньги на партию в этом случае никто не тратит, потеряно только время на один прогрев.</p></details>
-      <details><summary>Сколько времени это займёт у меня?<span class="pm" aria-hidden="true"></span></summary><p>Несколько часов в месяц: выбрать товар, утвердить упаковку и снять сторис по готовым сценариям.</p></details>
-      <details><summary>Сколько ждать покупателям?<span class="pm" aria-hidden="true"></span></summary><p>Обычно 4–6 недель от предзаказа до отправки. Дату называем честно, с запасом, и держим подписчиков в курсе.</p></details>
+      <details><summary>Сколько времени это займёт у меня?<span class="pm" aria-hidden="true"></span></summary><p>По нашей оценке, несколько часов в месяц: выбрать товар, утвердить упаковку и снять сторис по готовым сценариям.</p></details>
+      <details><summary>Сколько ждать покупателям?<span class="pm" aria-hidden="true"></span></summary><p>По плану 4–6 недель от предзаказа до отправки. Точную дату называем до старта предзаказа, с запасом, и сообщаем подписчикам, если она сдвигается.</p></details>
     </div>
   </div>
 </section>
@@ -613,10 +648,11 @@
 <section class="final">
   <div class="wrap">
     <h2>Хватит рекламировать чужое</h2>
-    <p class="lead">Напиши нам: за 15 минут посчитаем, сколько может заработать твой товар.</p>
+    <p class="lead">Напиши нам, и мы посчитаем, сколько может заработать твой товар. Первичный расчёт бесплатный.</p>
     <div class="cta-row">
       <a class="btn btn-solid js-wa" data-wa="final" href="#"><svg aria-hidden="true"><use href="#i-msg"/></svg>Написать в WhatsApp</a>
     </div>
+    <p class="agree">Кнопка откроет WhatsApp. Пиши, если тебе есть 18 лет. Данные из переписки обрабатываем по <a href="/privacy.html">политике конфиденциальности</a>.</p>
   </div>
 </section>
 
@@ -626,7 +662,8 @@
   <div class="wrap">
     <span>© <span id="y"></span> Ownbox</span>
         <span>Казахстан</span>
-    <nav class="legal" aria-label="Документы"><a href="/about.html">О нас</a><a href="/privacy.html">Политика конфиденциальности</a><a href="/offer.html">Публичная оферта</a></nav>
+    <nav class="legal" aria-label="Документы"><a href="/about.html">О нас</a><a href="/about.html#requisites">Реквизиты</a><a href="/privacy.html">Политика конфиденциальности</a><a href="/offer.html">Публичная оферта</a><a href="/refund.html">Возврат</a><a href="/cookies.html">Cookie</a><a href="/licenses.html">Лицензии</a><a class="js-delete" href="/privacy.html#delete">Удалить мои данные</a><button type="button" class="js-consent">Настройки статистики</button></nav>
+    <p class="req">ИП <span class="ph">[ФИО]</span>, ИИН <span class="ph">[ИИН]</span>, <span class="ph">[юридический адрес]</span>. Реквизиты заполним после регистрации ИП.</p>
     <p class="kaspi">Ownbox — независимый сервис. Мы не являемся официальным партнёром или представителем АО «Kaspi.kz». Kaspi и Kaspi.kz — товарные знаки их правообладателя.</p>
   </div>
 </footer>
@@ -661,9 +698,11 @@
   // Header background and the mobile call button after the first screen
   var hdr = document.getElementById("hdr");
   var sticky = document.querySelector(".sticky-cta");
+  var finalSec = document.querySelector(".final");
   function onScroll() {
     hdr.classList.toggle("solid", window.scrollY > 40);
-    sticky.classList.toggle("show", window.scrollY > window.innerHeight * 0.7);
+    // Hidden near the end of the page, where the closing section has its own WhatsApp button
+    sticky.classList.toggle("show", window.scrollY > window.innerHeight * 0.7 && finalSec.getBoundingClientRect().top > window.innerHeight);
   }
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
