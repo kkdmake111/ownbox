@@ -847,10 +847,38 @@
     const plain = std("#EDEAE3", 0.9);
     const front = new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.85 });
     const note = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.925, 0.012), [plain, plain, plain, plain, front, plain]);
-    // The card lives outside the spinning box so its face stays toward the viewer; it rides the box's bob
+    // The card hangs on a thread from a point high above the box and is lowered into it, on a loop.
+    // It lives outside the spinning box so its face stays toward the viewer; it rides the box's bob.
     const noteHolder = new THREE.Group(); noteHolder.position.y = box.position.y; scene.add(noteHolder);
-    note.position.set(0.04, top + 0.62, -0.05); note.rotation.set(-0.2, -0.18, 0.08);
-    note.castShadow = note.receiveShadow = true; noteHolder.add(note);
+    const HALF = 0.4625, ANCHOR_Y = 8, REST_Y = top + 0.62 + HALF, START_Y = REST_Y + 3.6;
+    const anchor = new THREE.Group(); anchor.position.set(0.04, ANCHOR_Y, -0.05); noteHolder.add(anchor);
+    const threadMat = new THREE.MeshBasicMaterial({ color: "#E8ECF4", transparent: true, opacity: 0.9, depthWrite: false });
+    const threadGeo = new THREE.CylinderGeometry(0.005, 0.005, 1, 6); threadGeo.translate(0, -0.5, 0);
+    const thread = new THREE.Mesh(threadGeo, threadMat); anchor.add(thread);
+    const hang = new THREE.Group(); anchor.add(hang);           // attach point at the card's top edge
+    note.position.set(0, -HALF, 0); note.castShadow = note.receiveShadow = true; hang.add(note);
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+    const smooth = (a, b, v) => { const x = clamp01((v - a) / (b - a)); return x * x * (3 - 2 * x); };
+    const outBack = (x) => { const c = 1.15, d = c + 1; return 1 + d * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+    const CYCLE = 12;
+    let at = reduce ? 6 : 0;                                      // animation clock, frozen while paused
+    function placeNote(time) {
+      const u = time % CYCLE;
+      let y;
+      if (u < 3.2) y = START_Y + (REST_Y - START_Y) * outBack(u / 3.2);                   // lowered in, dips and settles
+      else if (u < 10.6) y = REST_Y;                                                        // resting in the box
+      else { const k = (u - 10.6) / 1.4; y = REST_Y + (START_Y - REST_Y) * k * k * k; }  // pulled back up
+      const settle = u < 10.6 ? smooth(2.4, 3.6, u) : 1 - smooth(10.2, 10.9, u);
+      const len = ANCHOR_Y - y;
+      thread.scale.y = len; hang.position.y = -len;
+      threadMat.opacity = 0.9 * (u < 10.6 ? 1 - smooth(3.6, 4.4, u) : smooth(10, 10.5, u));
+      thread.visible = threadMat.opacity > 0.01;
+      const amp = 0.03 * (1 - settle);                                                      // pendulum sway on the thread
+      anchor.rotation.z = amp * Math.sin(time * 1.9);
+      anchor.rotation.x = amp * 0.5 * Math.cos(time * 1.4);
+      hang.rotation.set(-0.2 * settle, -0.18 + Math.sin(time * 0.6) * (0.3 - 0.18 * settle), 0.08 * settle);
+    }
+    placeNote(at);
 
     // Dark-blue rim light from behind and a warm sunset kick from the left
     const rim = new THREE.PointLight(0x2f5fa7, 60, 10, 2);
@@ -891,7 +919,7 @@
         box.rotation.y += d * 0.35;
         box.position.y = 0.05 + Math.sin(t * 1.1) * 0.06;
         noteHolder.position.y = box.position.y;
-        note.rotation.y = -0.18 + Math.sin(t * 0.6) * 0.12;
+        at += Math.min(d, 0.1); placeNote(at);
       }
       const dt = Math.min(d, 0.05), move = !still();
       for (let i = 0; i < count; i++) {
