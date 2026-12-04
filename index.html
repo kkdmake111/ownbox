@@ -38,8 +38,10 @@
 <style>
   :root{
     /* Palette: true black ground, smoke greys, paper for the one light chapter */
-    --black:#000000; --smoke:#141414; --ash-line:#2B2B2B; --ash:#A3A3A3;
-    --silver:#D4D4D4; --white:#F2F2F2; --paper:#ECEAE5; --ink:#121212;
+    --black:#000000; --smoke:#141414; --ash-line:#2B2B2B; --ash:#C4C4C4;
+    --silver:#D9D9D9; --white:#F2F2F2; --paper:#ECEAE5; --ink:#121212;
+    /* Accent: one violet, two steps. --violet carries white text (5.7:1), --violet-hi sits on black (7.7:1) */
+    --violet:#7C3AED; --violet-deep:#6D28D9; --violet-hi:#A78BFA;
     --display:"Playfair Display",Georgia,"Times New Roman",serif;
     --text:"Source Serif 4",Georgia,serif;
     /* Motion (emil-design-eng) */
@@ -49,7 +51,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;background:var(--black);color-scheme:dark;scrollbar-color:#3a3a3a var(--black)}
   body{font-family:var(--text);font-size:18px;line-height:1.65;color:var(--white);background:var(--black);-webkit-font-smoothing:antialiased;overflow-x:hidden;caret-color:var(--white)}
-  ::selection{background:var(--white);color:var(--black)}
+  ::selection{background:var(--violet);color:#fff}
   a{color:inherit;text-underline-offset:.2em}
   svg{display:block}
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
@@ -68,15 +70,15 @@
     transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease}
   .btn svg{width:20px;height:20px;flex:none}
   .btn:active{transform:scale(.97)}
-  .btn-solid{background:var(--white);color:var(--black)}
+  .btn-solid{background:var(--violet);color:#fff;border-color:var(--violet)}
   .btn-line{background:transparent;color:var(--white)}
   @media (hover:hover) and (pointer:fine){
-    .btn-solid:hover{background:var(--black);color:var(--white)}
+    .btn-solid:hover{background:var(--violet-deep);border-color:var(--violet-deep);color:#fff}
     .btn-line:hover{background:var(--white);color:var(--black)}
     .nav-links a:hover{color:var(--white)}
   }
-  a:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--white);outline-offset:4px}
-  .paper a:focus-visible,.paper input:focus-visible{outline-color:var(--ink)}
+  a:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--violet-hi);outline-offset:4px}
+  .paper a:focus-visible,.paper input:focus-visible{outline-color:var(--violet)}
 
   /* Header */
   header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background-color 200ms ease,border-color 200ms ease;border-bottom:1px solid transparent}
@@ -84,19 +86,20 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
   .logo{display:flex;align-items:center;gap:12px;font:900 23px var(--display);font-style:italic;text-decoration:none;min-height:44px}
   .nav-links{display:flex;gap:4px}
-  .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:16px;text-decoration:none;color:var(--ash);transition:color 200ms ease}
+  .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:17px;text-decoration:none;color:var(--ash);transition:color 200ms ease}
   .nav .btn{min-height:44px;padding:9px 18px;font-size:15px}
   @media(max-width:900px){.nav-links{display:none}}
 
   /* Hero — the one bold place on the page */
   .hero{min-height:100vh;min-height:100svh;padding:72px 0 0;display:flex;overflow:hidden;--mx:72%;--my:40%}
   .hero-stage{position:relative;flex:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;max-width:1180px;margin:0 auto;width:100%;padding:40px 24px 64px}
-  .hero-stage::before{content:"";position:absolute;inset:-20% -50%;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.09),transparent 34%)}
+  .hero-stage::before{content:"";position:absolute;inset:-20% -50%;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.09),transparent 34%),radial-gradient(ellipse at 78% 62%,rgba(124,58,237,.16),transparent 42%)}
   .blinds{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(-24deg,rgba(255,255,255,.05) 0 22px,transparent 22px 54px);-webkit-mask-image:radial-gradient(ellipse at 72% 40%,#000 0%,transparent 62%);mask-image:radial-gradient(ellipse at 72% 40%,#000 0%,transparent 62%);animation:blinds 14s ease-in-out infinite alternate}
   @keyframes blinds{to{background-position:120px 0}}
   .hero-copy{position:relative;z-index:2}
-  .hero h1{font-size:clamp(52px,7.6vw,96px);font-style:italic;font-weight:900;margin-bottom:28px;max-width:9em}
-  .hero .lead{color:var(--silver);margin-bottom:36px}
+  .hero h1{font-size:clamp(48px,7.6vw,96px);font-style:italic;font-weight:900;margin-bottom:28px;max-width:9em}
+  .hero h1 em{font-style:inherit;color:var(--violet-hi)}
+  .hero .lead{color:#E2E2E2;margin-bottom:36px}
   .cta-row{display:flex;flex-wrap:wrap;gap:14px}
   /* One authored entrance on load (emil: stagger 30-80ms, ease-out; Taste: hero enters once) */
   .enter > *{animation:rise 720ms var(--ease-out) both}
@@ -115,21 +118,24 @@
   @keyframes rain{to{background-position:-40px 220px}}
   .paused .blinds,.paused .rain{animation-play-state:paused}
   /* Pause control: anything moving past 5 s gets one (Taste Skill, WCAG 2.2.2) */
-  .motion-toggle{position:absolute;right:0;bottom:0;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:rgba(0,0,0,.55);color:var(--silver);border:1px solid var(--ash-line);border-radius:2px;font:400 15px var(--text);cursor:pointer;transition:color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
+  .motion-toggle{position:absolute;right:0;bottom:0;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:rgba(0,0,0,.6);color:var(--silver);border:1px solid var(--ash-line);border-radius:2px;font:400 15px var(--text);cursor:pointer;transition:color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
   .motion-toggle:active{transform:scale(.97)}
   .motion-toggle svg{width:16px;height:16px}
   @media (hover:hover) and (pointer:fine){.motion-toggle:hover{color:var(--white);border-color:#555}}
   @media(max-width:900px){
-    .hero-stage{grid-template-columns:1fr;padding-top:8px}
-    .scene3d{order:-1;height:340px;min-height:0}
-    .scene3d .r3f{inset:-6% -14%}
-    .motion-toggle{right:4px;bottom:4px}
+    .hero{min-height:0}
+    .hero-stage{grid-template-columns:1fr;padding-top:28px;padding-bottom:24px;gap:8px}
+    .hero h1{margin-bottom:18px}
+    .hero .lead{margin-bottom:26px}
+    .scene3d{height:300px;min-height:0;margin:0 -24px}
+    .scene3d .r3f{inset:-4% -6%}
+    .motion-toggle{right:24px;bottom:4px}
   }
 
   /* Problem */
   .problem{border-top:1px solid var(--ash-line)}
   .problem .quote{font:700 clamp(30px,4.4vw,56px)/1.14 var(--display);max-width:21em}
-  .problem .sub{margin-top:32px;max-width:34em;color:var(--ash);font-size:20px}
+  .problem .sub{margin-top:32px;max-width:34em;color:var(--ash);font-size:21px}
 
   /* Steps on a film strip: the numbers are a real sequence */
   .film{position:relative;background:var(--black);padding:46px 0;margin-top:48px;border-top:1px solid var(--ash-line);border-bottom:1px solid var(--ash-line)}
@@ -137,33 +143,33 @@
   .film::before{top:12px}.film::after{bottom:12px}
   .frames{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 14px;max-width:1240px;margin:0 auto;list-style:none}
   .frame{background:var(--smoke);border:1px solid var(--ash-line);padding:28px 24px 26px;min-height:300px;display:flex;flex-direction:column}
-  .frame .no{font:900 60px/1 var(--display);font-style:italic;color:#4a4a4a;margin-bottom:auto}
+  .frame .no{font:900 60px/1 var(--display);font-style:italic;color:var(--violet-hi);margin-bottom:auto}
   .frame h3{margin:28px 0 10px}
-  .frame p{color:var(--ash);font-size:17px}
-  .frame .when{margin-top:18px;font-size:15px;color:var(--silver)}
+  .frame p{color:var(--ash);font-size:18px}
+  .frame .when{margin-top:18px;font-size:16px;color:var(--white)}
   @media(max-width:1000px){.frames{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){.frames{grid-template-columns:1fr}.frame{min-height:0}}
 
   /* Calculator as a case file: the one light chapter */
   .paper{background:var(--paper);color:var(--ink)}
-  .paper .lead{color:#454545}
+  .paper .lead{color:#2e2e2e}
   .dossier{display:grid;grid-template-columns:1.05fr .95fr;margin-top:88px;border:1.5px solid var(--ink);background:#F6F4EF;position:relative;box-shadow:0 30px 60px -24px rgba(0,0,0,.35),0 8px 18px -10px rgba(0,0,0,.2)}
   .dossier .tab{position:absolute;top:-38px;left:-1.5px;background:var(--ink);color:var(--paper);font:400 16px var(--text);font-style:italic;padding:8px 20px}
-  .stamp{position:absolute;top:22px;right:24px;transform:rotate(-8deg);border:3px double var(--ink);color:var(--ink);font:700 16px var(--display);padding:5px 14px;opacity:.72}
+  .stamp{position:absolute;top:22px;right:24px;transform:rotate(-8deg);border:3px double var(--violet);color:var(--violet);font:700 16px var(--display);padding:5px 14px;opacity:.72}
   .inputs{padding:44px 38px;border-right:1.5px dashed #b6b2a8}
   .field{margin-bottom:22px}
   .field:last-child{margin-bottom:0}
-  .field label{display:flex;justify-content:space-between;gap:12px;font-size:16px;margin-bottom:2px}
+  .field label{display:flex;justify-content:space-between;gap:12px;font-size:17px;margin-bottom:2px}
   .field output{font-weight:600;font-variant-numeric:tabular-nums lining-nums}
-  .field .help{font-size:14px;color:#5c5c5c}
-  input[type=range]{width:100%;height:44px;accent-color:var(--ink);cursor:pointer;background:transparent}
+  .field .help{font-size:15.5px;line-height:1.45;color:#3a3a3a}
+  input[type=range]{width:100%;height:44px;accent-color:var(--violet);cursor:pointer;background:transparent}
   .readout{padding:44px 38px 32px;display:flex;flex-direction:column;justify-content:center}
   .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid #d2cfc7}
-  .row small{font-size:15px;color:#4d4d4d}
+  .row small{font-size:16px;color:#2e2e2e}
   .row b{font:700 clamp(22px,2.6vw,30px)/1.1 var(--display);font-variant-numeric:tabular-nums lining-nums}
   .row.total{border-bottom:none;padding-top:22px}
-  .row.total b{font-size:clamp(32px,3.6vw,46px);font-style:italic;font-weight:900}
-  .disclaimer{font-size:14px;line-height:1.5;color:#545454;margin-top:18px}
+  .row.total b{font-size:clamp(32px,3.6vw,46px);font-style:italic;font-weight:900;color:var(--violet)}
+  .disclaimer{font-size:15.5px;line-height:1.5;color:#3a3a3a;margin-top:18px}
   @media(max-width:860px){.dossier{grid-template-columns:1fr}.inputs{border-right:none;border-bottom:1.5px dashed #b6b2a8;padding:34px 22px}.readout{padding:30px 22px}.stamp{top:auto;bottom:18px;right:18px}}
 
   /* Open numbers: transparent unit economics + launch board */
@@ -171,31 +177,34 @@
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border:1px solid var(--ash-line)}
   .kpi{padding:28px 26px 26px;border-right:1px solid var(--ash-line);display:flex;flex-direction:column;gap:8px}
   .kpi:last-child{border-right:none}
-  .kpi small{font-size:15px;color:var(--ash)}
+  .kpi small{font-size:16px;color:var(--ash)}
   .kpi b{font:900 clamp(30px,3.2vw,42px)/1.05 var(--display);font-style:italic;display:flex;align-items:center;gap:10px}
-  .kpi b.yes svg{width:.8em;height:.8em;flex:none}
-  .kpi span{font-size:15px;line-height:1.45;color:#8c8c8c}
+  .kpi b.yes svg{width:.8em;height:.8em;flex:none;color:var(--violet-hi)}
+  .kpi.hl b{color:var(--violet-hi)}
+  .kpi span{font-size:16px;line-height:1.45;color:#B5B5B5}
   @media(max-width:980px){.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(2){border-right:none}.kpi:nth-child(-n+2){border-bottom:1px solid var(--ash-line)}}
   @media(max-width:520px){.kpis{grid-template-columns:1fr}.kpi{border-right:none;border-bottom:1px solid var(--ash-line)}.kpi:last-child{border-bottom:none}}
 
   .fall{position:relative;margin-top:24px;border:1px solid var(--ash-line);background:var(--smoke);padding:36px 34px 30px}
   .fall figcaption h3{font-size:28px}
-  .fall figcaption p{font-size:15px;color:#8c8c8c;margin-top:6px}
+  .fall figcaption p{font-size:16px;color:#B5B5B5;margin-top:6px}
   .fall-rows{margin-top:28px}
   .fr{display:grid;grid-template-columns:200px 1fr 120px;align-items:center;gap:18px;min-height:44px;padding:4px 0;border-radius:2px;outline-offset:2px}
-  .fr .lbl{font-size:16px;color:var(--silver)}
-  .fr .val{font-size:16px;text-align:right;font-variant-numeric:tabular-nums lining-nums;color:var(--ash)}
-  .fr.end .lbl,.fr.end .val{color:var(--white);font-weight:600}
+  .fr .lbl{font-size:17px;color:var(--silver)}
+  .fr .val{font-size:17px;text-align:right;font-variant-numeric:tabular-nums lining-nums;color:var(--ash)}
+  .fr.end .lbl,.fr.end .val,.fr.start .lbl,.fr.start .val{color:var(--white);font-weight:600}
+  .fr.start .bar{background:#D9D9D9}
   .fr .track{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#262626 calc(25% - 1px) 25%)}
   .fr .bar{position:absolute;top:0;bottom:0;background:#5E5E5E;border-radius:0 4px 4px 0;transform-origin:left;transition:transform 700ms var(--ease-out),background-color 150ms ease}
-  .fr.end .bar{background:var(--white)}
+  .fr.end .bar{background:var(--violet)}
+  .fr.end .val{color:var(--violet-hi)}
   .fall.pre .bar{transform:scaleX(0)}
-  .fr:focus-visible{outline:2px solid var(--white)}
-  @media (hover:hover) and (pointer:fine){.fr:hover .bar{background:#8a8a8a}.fr.end:hover .bar{background:#fff}}
-  .fr.on .bar{background:#8a8a8a}.fr.end.on .bar{background:#fff}
-  .fall-tip{position:absolute;pointer-events:none;background:var(--white);color:var(--black);font-size:14px;line-height:1.35;padding:7px 11px;border-radius:2px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity 150ms ease,transform 150ms var(--ease-out);box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
+  .fr:focus-visible{outline:2px solid var(--violet-hi)}
+  @media (hover:hover) and (pointer:fine){.fr:hover .bar{background:#8a8a8a}.fr.end:hover .bar{background:var(--violet-hi)}}
+  .fr.on .bar{background:#8a8a8a}.fr.end.on .bar{background:var(--violet-hi)}
+  .fall-tip{position:absolute;pointer-events:none;background:var(--white);color:var(--black);font-size:15px;line-height:1.35;padding:7px 11px;border-radius:2px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity 150ms ease,transform 150ms var(--ease-out);box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
   .fall-tip.show{opacity:1;transform:none}
-  .assume{font-size:14px;line-height:1.55;color:#7d7d7d;margin-top:14px;max-width:62em}
+  .assume{font-size:15.5px;line-height:1.55;color:#B0B0B0;margin-top:14px;max-width:62em}
   @media(max-width:700px){
     .fall{padding:28px 18px 22px}
     .fr{grid-template-columns:1fr auto;gap:4px 12px;padding:8px 0}
@@ -205,12 +214,12 @@
   .board{margin-top:72px;border:1px solid var(--ash-line)}
   .board-head{padding:32px 34px 22px}
   .board-head h3{font-size:30px}
-  .board-head p{color:var(--ash);font-size:17px;margin-top:8px;max-width:40em}
+  .board-head p{color:var(--ash);font-size:18px;margin-top:8px;max-width:40em}
   .board table{width:100%;border-collapse:collapse;font-size:17px}
-  .board th{font:400 14px var(--text);color:#8c8c8c;text-align:left;padding:12px 34px;border-top:1px solid var(--ash-line);border-bottom:1px solid var(--ash-line)}
-  .board td{padding:20px 34px;border-bottom:1px solid var(--ash-line);color:#6f6f6f}
+  .board th{font:400 15px var(--text);color:#B5B5B5;text-align:left;padding:12px 34px;border-top:1px solid var(--ash-line);border-bottom:1px solid var(--ash-line)}
+  .board td{padding:20px 34px;border-bottom:1px solid var(--ash-line);color:#A8A8A8}
   .board .r{text-align:right}
-  .board .rank{font:900 26px/1 var(--display);font-style:italic;color:#4a4a4a;width:90px}
+  .board .rank{font:900 26px/1 var(--display);font-style:italic;color:var(--violet-hi);width:90px}
   .board .free{color:var(--ash)}
   .board-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:26px 34px 30px}
   .board-foot p{color:var(--silver)}
@@ -239,17 +248,18 @@
     -webkit-mask:radial-gradient(circle var(--n) at 0 112px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 112px,#0000 98%,#000) right/51% 100% no-repeat;
     mask:radial-gradient(circle var(--n) at 0 112px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 112px,#0000 98%,#000) right/51% 100% no-repeat}
   .ticket h3{font-size:36px}
-  .ticket .kind{font-size:15px;color:#555;margin-top:6px}
+  .ticket .kind{font-size:16px;color:#3a3a3a;margin-top:6px}
   .ticket .perf{height:0;border-top:2px dashed #bdbdbd;margin:24px -30px 22px}
   .ticket .price{font:900 34px/1 var(--display);font-style:italic}
-  .ticket .note{font-size:15px;color:#555;margin:8px 0 16px}
+  .ticket .note{font-size:16px;color:#3a3a3a;margin:8px 0 16px}
   .ticket ul{list-style:none;flex:1}
   .ticket li{padding:7px 0 7px 22px;position:relative;font-size:17px}
   .ticket li::before{content:"";position:absolute;left:0;top:19px;width:12px;height:1.5px;background:var(--black)}
-  .ticket.main{background:var(--black);color:var(--white);outline:1.5px solid var(--white);outline-offset:-10px}
-  .ticket.main .kind,.ticket.main .note{color:#a8a8a8}
+  .ticket.main{background:var(--black);color:var(--white);outline:1.5px solid var(--violet-hi);outline-offset:-10px}
+  .ticket.main .price{color:var(--violet-hi)}
+  .ticket.main .kind,.ticket.main .note{color:#CFCFCF}
   .ticket.main .perf{border-color:#444}
-  .ticket.main li::before{background:var(--white)}
+  .ticket.main li::before{background:var(--violet-hi)}
   @media(max-width:980px){.tickets{grid-template-columns:1fr;max-width:520px}}
 
   /* Niches + pilot */
@@ -257,9 +267,9 @@
   .card{border:1px solid var(--ash-line);padding:40px 36px;background:var(--black)}
   .types{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
   .type{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #4a4a4a;font-size:16px}
-  .type.no{color:#8c8c8c;border-style:dashed;text-decoration:line-through}
-  .card p.note{margin:28px 0 4px;color:var(--ash);font-size:17px}
-  .spot{background:radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.2),transparent 60%),var(--black);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+  .type.no{color:#B0B0B0;border-style:dashed;text-decoration:line-through}
+  .card p.note{margin:28px 0 4px;color:var(--ash);font-size:18px}
+  .spot{background:radial-gradient(ellipse at 50% -10%,rgba(124,58,237,.32),transparent 62%),var(--black);border-color:#3b2a63;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
   .spot h3{font-size:clamp(32px,3.6vw,46px);font-weight:900;font-style:italic}
   .spot p{color:var(--silver);font-size:19px;margin-top:14px}
   @media(max-width:860px){.casting{grid-template-columns:1fr}.card{padding:32px 24px}}
@@ -270,23 +280,31 @@
   summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:14px 0;font:700 21px/1.3 var(--display)}
   summary::-webkit-details-marker{display:none}
   summary .pm{position:relative;width:20px;height:20px;flex:none}
-  summary .pm::before,summary .pm::after{content:"";position:absolute;left:0;top:9px;width:20px;height:1.5px;background:var(--white);transition:transform 200ms var(--ease-out)}
+  summary .pm::before,summary .pm::after{content:"";position:absolute;left:0;top:9px;width:20px;height:1.5px;background:var(--violet-hi);transition:transform 200ms var(--ease-out)}
   summary .pm::after{transform:rotate(90deg)}
   details[open] summary .pm::after{transform:rotate(0)}
   details p{padding:0 0 24px;color:var(--ash);max-width:40em}
+  details .ans{padding:0 0 28px;color:var(--ash);max-width:42em}
+  details .ans p{padding:0 0 12px}
+  details .ans ul{list-style:none;display:grid;gap:12px;margin:4px 0 16px}
+  details .ans li{position:relative;padding-left:24px}
+  details .ans li::before{content:"";position:absolute;left:0;top:.78em;width:12px;height:1.5px;background:var(--violet-hi)}
+  details .ans b{color:var(--white);font-weight:600}
+  details .ans a{color:var(--violet-hi)}
   @media(max-width:600px){summary{font-size:19px}}
 
   /* Close */
-  .final{text-align:center;padding:160px 0 140px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.14),transparent 55%),var(--black);border-top:1px solid var(--ash-line)}
+  .final{text-align:center;padding:160px 0 140px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.28),transparent 58%),var(--black);border-top:1px solid var(--ash-line)}
   .final h2{font-size:clamp(44px,7vw,96px);font-style:italic;max-width:11em;margin:0 auto}
   .final .lead{margin:26px auto 40px;color:var(--silver)}
   .final .cta-row{justify-content:center}
-  footer{border-top:1px solid var(--ash-line);padding:30px 0 110px;font-size:15px;color:#8c8c8c}
+  footer{border-top:1px solid var(--ash-line);padding:34px 0 110px;font-size:16px;color:#B5B5B5}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
   @media(min-width:901px){footer{padding-bottom:30px}}
   footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px;flex-basis:100%}
-  footer .legal a{color:#8c8c8c;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#4a4a4a}
+  footer .legal a{color:#B5B5B5;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#4a4a4a}
   footer .legal a:hover,footer .legal a:focus-visible{color:var(--white)}
+  footer .kaspi{flex-basis:100%;font-size:15px;line-height:1.5;color:#ABABAB;max-width:60em}
 
   /* Mobile sticky CTA after the first screen */
   .sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:none}
@@ -328,6 +346,7 @@
       <a href="#numbers">Цифры</a>
       <a href="#packages">Пакеты</a>
       <a href="#faq">Вопросы</a>
+      <a href="/about.html">О нас</a>
     </nav>
     <a class="btn btn-line js-wa" href="#">Получить расчёт</a>
   </div>
@@ -339,7 +358,7 @@
   <div class="hero-stage">
     <div class="blinds" aria-hidden="true"></div>
     <div class="hero-copy enter">
-      <h1>Твоё имя на коробке</h1>
+      <h1>Твоё <em>имя</em> на коробке</h1>
       <p class="lead">Запускаем твой товар на Kaspi под твоим брендом: находим производителя, делаем упаковку и магазин. Партию закупаем, когда подписчики уже оформили предзаказ.</p>
       <div class="cta-row">
         <a class="btn btn-solid js-wa" href="#"><svg aria-hidden="true"><use href="#i-msg"/></svg>Получить расчёт за 15 минут</a>
@@ -356,6 +375,7 @@
           <path d="M175 0 225 0 330 330 70 330Z" fill="url(#cone)"/>
           <ellipse cx="200" cy="330" rx="150" ry="26" fill="url(#pool)"/>
           <circle cx="200" cy="200" r="150" fill="none" stroke="#F2F2F2" stroke-width="5" stroke-dasharray="76 18" opacity=".8"/>
+          <path d="M170 196 186 104 246 116 232 200Z" fill="#F6F4EF"/><path d="M190 118 236 127" stroke="#7C3AED" stroke-width="5"/><path d="M188 134 226 141M186 146 222 153M184 158 230 167" stroke="#bdbab2" stroke-width="3"/>
           <path d="M128 192 200 158 272 192 272 272 200 306 128 272Z" fill="#d9d9d9"/>
           <path d="M200 226 272 192 272 272 200 306Z" fill="#8f8f8f"/>
           <path d="M128 236 200 270 272 236 272 254 200 288 128 254Z" fill="#111" opacity=".9"/>
@@ -443,7 +463,7 @@
 
     <div class="kpis">
       <div class="kpi"><small>Выручка партии</small><b>2,26 млн&nbsp;₸</b><span>300 шт.: 120 по предзаказу и 180 на Kaspi</span></div>
-      <div class="kpi"><small>Прибыль блогера</small><b>706 тыс.&nbsp;₸</b><span>31% выручки, после всех расходов</span></div>
+      <div class="kpi hl"><small>Прибыль блогера</small><b>706 тыс.&nbsp;₸</b><span>31% выручки, после всех расходов</span></div>
       <div class="kpi"><small>С одной продажи на Kaspi</small><b>2&nbsp;490&nbsp;₸</b><span>из 8&nbsp;000&nbsp;₸ цены</span></div>
       <div class="kpi"><small>Предзаказ покрывает закупку</small><b class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Да</b><span>816 тыс.&nbsp;₸ с предзаказа на партию за 810 тыс.&nbsp;₸</span></div>
     </div>
@@ -564,12 +584,25 @@
   <div class="wrap">
     <h2>Частые вопросы</h2>
     <div class="faq">
+      <details open><summary>Кому принадлежит бренд и что будет в договоре?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">
+          <p>Бренд, магазин и покупатели остаются за тобой, даже если мы перестанем работать вместе. В договоре это закреплено так:</p>
+          <ul>
+            <li><b>Магазин на Kaspi открывается на твоё ИП</b> через Kaspi Pay, поэтому деньги от Kaspi приходят на твой счёт. Нам ты даёшь доступ сотрудника к кабинету продавца и можешь закрыть его в любой момент.</li>
+            <li><b>Товарный знак регистрируем на тебя.</b> Мы готовим заявку в НИИС (Казпатент), пошлины ты платишь напрямую. Экспертиза идёт до 7 месяцев, ускоренная — 3 месяца.</li>
+            <li><b>Название, логотип, макеты упаковки, фото и тексты карточек</b> после оплаты этапа передаём тебе вместе с исходниками и исключительными правами.</li>
+            <li><b>Контакты производителя и условия закупки</b> тоже твои: партию можно заказать и без нас.</li>
+            <li><b>Наш доход</b> — оплата пакета, а в Launch ещё 7% с выручки запущенного товара в течение 12 месяцев после старта продаж, как в расчёте выше. Считаем по выписке из Kaspi Магазина, с других твоих товаров ничего не берём.</li>
+            <li><b>Выйти из договора</b> можно, предупредив за 30 дней. Мы передаём всё, что сделали, а бренд и магазин остаются у тебя.</li>
+          </ul>
+          <p>Если ИП ещё нет, поможем открыть его онлайн через eGov. Kaspi подключает к Магазину тех, кто принимает оплату через Kaspi Pay хотя бы 20 дней за последние 2 месяца. Поэтому Kaspi Pay на твоё ИП подключаем в первую же неделю и принимаем на него оплату предзаказа: эти дни засчитываются.</p>
+          <p>Для Test Drive есть <a href="/offer.html">публичная оферта</a>, для Launch и Scale подписываем отдельный договор до начала работ.</p>
+        </div>
+      </details>
       <details><summary>Нужно ли вкладывать свои деньги в товар?<span class="pm" aria-hidden="true"></span></summary><p>На старте нет: партию закупаем на деньги предзаказа. Оплачиваются только наши услуги по выбранному пакету.</p></details>
-      <details><summary>Кому принадлежит бренд?<span class="pm" aria-hidden="true"></span></summary><p>Тебе. Название, магазин и покупатели — твои. Всё это фиксируем в договоре до старта.</p></details>
       <details><summary>Что, если предзаказов будет мало?<span class="pm" aria-hidden="true"></span></summary><p>О пороге договариваемся заранее. Если его не набрали, возвращаем покупателям деньги и пробуем другой товар. Деньги на партию в этом случае никто не тратит, потеряно только время на один прогрев.</p></details>
       <details><summary>Сколько времени это займёт у меня?<span class="pm" aria-hidden="true"></span></summary><p>Несколько часов в месяц: выбрать товар, утвердить упаковку и снять сторис по готовым сценариям.</p></details>
       <details><summary>Сколько ждать покупателям?<span class="pm" aria-hidden="true"></span></summary><p>Обычно 4–6 недель от предзаказа до отправки. Дату называем честно, с запасом, и держим подписчиков в курсе.</p></details>
-      <details><summary>Как всё оформляется юридически?<span class="pm" aria-hidden="true"></span></summary><p>Схему оформления магазина и договор обсуждаем на первом созвоне, под твою ситуацию.</p></details>
     </div>
   </div>
 </section>
@@ -589,9 +622,9 @@
 <footer>
   <div class="wrap">
     <span>© <span id="y"></span> Ownbox</span>
-    <span lang="kk">Сенің брендің. Біздің жұмыс.</span>
-    <span>Казахстан</span>
-    <nav class="legal" aria-label="Документы"><a href="/privacy.html">Политика конфиденциальности</a><a href="/offer.html">Публичная оферта</a></nav>
+        <span>Казахстан</span>
+    <nav class="legal" aria-label="Документы"><a href="/about.html">О нас</a><a href="/privacy.html">Политика конфиденциальности</a><a href="/offer.html">Публичная оферта</a></nav>
+    <p class="kaspi">Ownbox — независимый сервис. Мы не являемся официальным партнёром или представителем АО «Kaspi.kz». Kaspi и Kaspi.kz — товарные знаки их правообладателя.</p>
   </div>
 </footer>
 
@@ -694,7 +727,7 @@
     if(r[2]){ left=0; w=v/rev; } else { run+=v; left=run/rev; w=-v/rev; }
     var share=Math.round(Math.abs(v)/rev*1000)/10;
     var tipText = r[2]==="start" ? "100% — вся выручка" : (share.toString().replace('.',',')+'% выручки');
-    html+='<div class="fr'+(r[2]?' end':'')+'" role="listitem" tabindex="0" data-tip="'+tipText+'" aria-label="'+r[0]+': '+(v<0?'минус ':'')+fmt(v)+', '+tipText+'">'
+    html+='<div class="fr'+(r[2]?' '+r[2]:'')+'" role="listitem" tabindex="0" data-tip="'+tipText+'" aria-label="'+r[0]+': '+(v<0?'минус ':'')+fmt(v)+', '+tipText+'">'
       +'<span class="lbl">'+r[0]+'</span><span class="track" aria-hidden="true"><span class="bar" style="left:'+(left*100)+'%;width:'+(w*100)+'%;transition-delay:'+(i*60)+'ms"></span></span>'
       +'<span class="val">'+(v<0?'− ':'')+fmt(v)+'</span></div>';
   });
@@ -793,6 +826,34 @@
     flap([0, top, e], "x", A, [1.28, 0.03, 0.65], [0, 0, -0.325], "#e6e6e6");
     flap([0, top, -e], "x", -A, [1.28, 0.03, 0.65], [0, 0, 0.325], "#5e5e5e");
 
+    // A paper card standing in the open box: the brand certificate with the blogger's name
+    const card = document.createElement("canvas"); card.width = 512; card.height = 640;
+    const c2 = card.getContext("2d");
+    const cardTex = new THREE.CanvasTexture(card); cardTex.colorSpace = THREE.SRGBColorSpace; cardTex.anisotropy = 4;
+    function drawCard() {
+      c2.fillStyle = "#F6F4EF"; c2.fillRect(0, 0, 512, 640);
+      c2.fillStyle = "#7C3AED"; c2.fillRect(0, 0, 512, 22);
+      c2.fillStyle = "#121212"; c2.textBaseline = "alphabetic";
+      c2.font = "600 26px 'Source Serif 4', Georgia, serif"; c2.fillText("OWNBOX · ПАРТИЯ № 001", 44, 92);
+      c2.font = "italic 900 86px 'Playfair Display', Georgia, serif"; c2.fillText("Твоё", 40, 214); c2.fillText("имя", 40, 302);
+      c2.fillStyle = "#bdbab2"; for (let y = 372; y <= 492; y += 40) c2.fillRect(44, y, 424 - (y % 80 ? 90 : 0), 4);
+      c2.strokeStyle = "#7C3AED"; c2.lineWidth = 6; c2.beginPath(); c2.arc(392, 552, 56, 0, TAU); c2.stroke();
+      c2.fillStyle = "#7C3AED"; c2.font = "italic 900 34px 'Playfair Display', Georgia, serif"; c2.textAlign = "center"; c2.fillText("№1", 392, 564); c2.textAlign = "left";
+      cardTex.needsUpdate = true;
+    }
+    drawCard();
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("italic 900 86px 'Playfair Display'", "Твоё"), document.fonts.load("600 26px 'Source Serif 4'", "ПАРТИЯ")]).then(() => { drawCard(); if (!running) renderer.render(scene, camera); }).catch(() => {});
+    const plain = std("#EDEAE3", 0.9);
+    const front = new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.85 });
+    const note = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.925, 0.012), [plain, plain, plain, plain, front, plain]);
+    // The card lives outside the spinning box so its face stays toward the viewer; it rides the box's bob
+    const noteHolder = new THREE.Group(); noteHolder.position.y = box.position.y; scene.add(noteHolder);
+    note.position.set(0.04, top + 0.62, -0.05); note.rotation.set(-0.2, -0.18, 0.08);
+    note.castShadow = note.receiveShadow = true; noteHolder.add(note);
+
+    // Violet rim light from behind: the accent colour in the scene
+    const rim = new THREE.PointLight(0x8b5cf6, 26, 9, 2); rim.position.set(2.1, 1.6, -2.2); scene.add(rim);
+
     // Rain: one instanced mesh
     const count = 380, dummy = new THREE.Object3D();
     const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.006, 0.34, 0.006),
@@ -826,6 +887,8 @@
         ring.rotation.z -= d * 0.18;
         box.rotation.y += d * 0.35;
         box.position.y = 0.05 + Math.sin(t * 1.1) * 0.06;
+        noteHolder.position.y = box.position.y;
+        note.rotation.y = -0.18 + Math.sin(t * 0.6) * 0.12;
       }
       const dt = Math.min(d, 0.05), move = !still();
       for (let i = 0; i < count; i++) {
