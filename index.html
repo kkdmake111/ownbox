@@ -3,6 +3,7 @@
   Ownbox — нуар-версия, доработанная по скиллам:
   frontend-design (anthropics/skills), Impeccable (pbakaus/impeccable, craft-floor),
   Taste Skill (Leonxlnx/taste-skill), emil-design-eng (emilkowalski/skills).
+  Анимации при прокрутке: Motion 15 (motion.dev, MIT), /vendor/motion.min.js + /scroll.js.
   3D: three.js r169 (/vendor), шрифты Playfair Display и Source Serif 4 (/fonts): всё отдаётся с нашего домена.
   Аналитика: Vercel Web Analytics, загружается из /consent.js только после согласия; цель whatsapp_click.
   Контакт: WhatsApp +7 777 776 69 17 (переменная WHATSAPP в конце файла).
@@ -34,6 +35,7 @@
 <link rel="preload" href="/fonts/source-serif-4-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="modulepreload" href="/vendor/three.module.min.js">
+<link rel="modulepreload" href="/vendor/motion.min.js">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/consent.js"></script>
 <style>
@@ -145,6 +147,7 @@
   .film{position:relative;background:var(--black);padding:46px 0;margin-top:48px;border-top:1px solid var(--ash-line);border-bottom:1px solid var(--ash-line)}
   .film::before,.film::after{content:"";position:absolute;left:0;right:0;height:22px;background:radial-gradient(circle at 50% 50%,#2A2E3A 0 5px,transparent 5.5px) 0 0/30px 22px repeat-x}
   .film::before{top:12px}.film::after{bottom:12px}
+  .film::before,.film::after{background-position-x:var(--fx,0px)}
   .frames{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 14px;max-width:1240px;margin:0 auto;list-style:none}
   .frame{background:var(--smoke);border:1px solid var(--ash-line);padding:28px 24px 26px;min-height:300px;display:flex;flex-direction:column}
   .frame .no{font:900 60px/1 var(--display);font-style:italic;color:var(--orange);margin-bottom:auto}
@@ -155,7 +158,7 @@
   @media(max-width:560px){.frames{grid-template-columns:1fr}.frame{min-height:0}}
 
   /* Calculator as a case file: the one light chapter */
-  .paper{background:var(--paper);color:var(--ink)}
+  .paper{background:var(--paper);color:var(--ink);overflow-x:clip}
   .paper .lead{color:#2A2D38}
   .dossier{display:grid;grid-template-columns:1.05fr .95fr;margin-top:88px;border:1.5px solid var(--ink);background:#F6F4EF;position:relative;box-shadow:0 30px 60px -24px rgba(0,0,0,.35),0 8px 18px -10px rgba(0,0,0,.2)}
   .dossier .tab{position:absolute;top:-38px;left:-1.5px;background:var(--ink);color:var(--paper);font:400 16px var(--text);font-style:italic;padding:8px 20px}
@@ -182,7 +185,7 @@
   .kpi{padding:28px 26px 26px;border-right:1px solid var(--ash-line);display:flex;flex-direction:column;gap:8px}
   .kpi:last-child{border-right:none}
   .kpi small{font-size:16px;color:var(--ash)}
-  .kpi b{font:900 clamp(30px,3.2vw,42px)/1.05 var(--display);font-style:italic;display:flex;align-items:center;gap:10px}
+  .kpi b{font:900 clamp(30px,3.2vw,42px)/1.05 var(--display);font-style:italic;display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums lining-nums}
   .kpi b.yes svg{width:.8em;height:.8em;flex:none;color:var(--orange)}
   .kpi.hl b{color:var(--orange)}
   .kpi span{font-size:16px;line-height:1.45;color:#A9AEC4}
@@ -334,6 +337,14 @@
   .sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:none}
   .sticky-cta .btn{width:100%;box-shadow:0 12px 30px -8px rgba(3,8,20,.75)}
   @media(max-width:900px){html{scroll-padding-top:84px;scroll-padding-bottom:96px}.sticky-cta{display:block;visibility:hidden;transform:translateY(130%);transition:transform 250ms var(--ease-out),visibility 0s linear 250ms}.sticky-cta.show{visibility:visible;transform:none;transition:transform 250ms var(--ease-out)}}
+
+  /* Scroll animations (Motion, /scroll.js). The .mo class appears only when the script has loaded. */
+  .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:51;background:var(--orange);transform:scaleX(0);transform-origin:left;pointer-events:none}
+  .mo .w{display:inline-block;clip-path:inset(-.3em -.3em -.22em -.3em)}
+  .mo .w>span{display:inline-block;will-change:transform}
+  .mo .w.done{clip-path:none}
+  .mo .w.done>span{will-change:auto}
+  @media print{.progress{display:none}.mo main *{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}}
 
   /* Reduced motion: fewer and gentler, not zero (emil) */
   @media (prefers-reduced-motion:reduce){
@@ -488,9 +499,9 @@
     <p class="lead">Считаем одну партию на примере товара за 8&nbsp;000&nbsp;₸. Это модель на наших допущениях, а не реальный клиент. После первых запусков здесь будут настоящие цифры.</p>
 
     <div class="kpis">
-      <div class="kpi"><small>Выручка партии</small><b>2,26 млн&nbsp;₸</b><span>300 шт.: 120 по предзаказу и 180 на Kaspi</span></div>
-      <div class="kpi hl"><small>Прибыль блогера</small><b>706 тыс.&nbsp;₸</b><span>31% выручки, после всех расходов</span></div>
-      <div class="kpi"><small>С одной продажи на Kaspi</small><b>2&nbsp;490&nbsp;₸</b><span>из 8&nbsp;000&nbsp;₸ цены</span></div>
+      <div class="kpi"><small>Выручка партии</small><b data-count="2.26" data-dec="2" data-suffix=" млн&nbsp;₸">2,26 млн&nbsp;₸</b><span>300 шт.: 120 по предзаказу и 180 на Kaspi</span></div>
+      <div class="kpi hl"><small>Прибыль блогера</small><b data-count="706" data-suffix=" тыс.&nbsp;₸">706 тыс.&nbsp;₸</b><span>31% выручки, после всех расходов</span></div>
+      <div class="kpi"><small>С одной продажи на Kaspi</small><b data-count="2490" data-suffix="&nbsp;₸">2&nbsp;490&nbsp;₸</b><span>из 8&nbsp;000&nbsp;₸ цены</span></div>
       <div class="kpi"><small>Предзаказ покрывает закупку</small><b class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Да</b><span>816 тыс.&nbsp;₸ с предзаказа на партию за 810 тыс.&nbsp;₸</span></div>
     </div>
 
@@ -989,5 +1000,6 @@
 
   start().catch(() => { /* the SVG fallback stays visible */ });
 </script>
+<script type="module" src="/scroll.js"></script>
 </body>
 </html>
