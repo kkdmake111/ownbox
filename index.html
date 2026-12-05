@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Ownbox — монохромная главная в редакционной сетке (по макету Orvante, декабрь 2026).
+  Ownbox: монохромная главная в редакционной сетке (по макету Orvante, декабрь 2026).
   Сетка: артборд 1440, единица u = min(100vw / 1440, 1.333px); до 1099px страница идёт в одну колонку.
   Шрифты: Inter Tight и Roboto Flex (широкое начертание вместо Archivo: в Archivo нет кириллицы), /fonts.
   3D-коробка: three.js r169 (/vendor) в /scene.js. Анимации: WAAPI в /home.js, прокрутка и Motion 15 в /scroll.js.
@@ -12,9 +12,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ownbox — свой бренд для блогеров на Kaspi</title>
+<title>Ownbox: свой бренд для блогеров на Kaspi</title>
 <meta name="description" content="Запускаем товар блогера на Kaspi под его именем: находим производителя, делаем упаковку и магазин, партию закупаем после предзаказа.">
-<meta property="og:title" content="Ownbox — твоё имя на коробке">
+<meta property="og:title" content="Ownbox: твоё имя на коробке">
 <meta property="og:description" content="Свой товар на Kaspi под ключ. Партию закупаем после предзаказа.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ownbox-kz.vercel.app/og.jpg">
@@ -84,7 +84,6 @@
   .scene{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);filter:grayscale(1) contrast(1.22) brightness(.92)}
   .scene .mount,.scene .fallback{position:absolute;inset:0}
   .scene .fallback svg{width:100%;height:100%}
-  .scene.ready .fallback{opacity:0;transition:opacity .6s}
   .motion-toggle{position:absolute;right:calc(36 * var(--u));top:calc(232 * var(--u));z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(17,17,17,.18);background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 12px/1 var(--sans);color:var(--ink);cursor:pointer}
   .motion-toggle svg{width:12px;height:12px}
   .motion-toggle:hover{background:rgba(255,255,255,.7)}
@@ -122,51 +121,7 @@
   .agree{margin-top:calc(10 * var(--u));font:500 max(calc(11.5 * var(--u)),11px)/1.4 var(--sans);color:var(--mute-ink)}
   .agree a{color:inherit;text-underline-offset:2px}
 
-  .h-stats{left:calc(57 * var(--u));top:calc(693 * var(--u));width:calc(341 * var(--u));height:calc(208 * var(--u));display:grid;grid-template-columns:1fr 1fr;gap:calc(6 * var(--u));padding:calc(6 * var(--u));border-radius:calc(12 * var(--u));background:#cdcdcd;z-index:2}
-  .scard{position:relative;border-radius:calc(8 * var(--u));overflow:hidden;color:var(--text);display:flex;flex-direction:column}
-  .scard.dark{background:var(--ink);padding:calc(12 * var(--u))}
-  .scard .big{font:640 calc(30 * var(--u))/1 var(--wide);font-stretch:118%;letter-spacing:-.04em}
-  .scard small{display:block;margin-top:calc(4 * var(--u));font:500 calc(11 * var(--u))/1.25 var(--sans);color:#bdbdbd}
-  .marks{display:grid;grid-template-columns:1fr 1fr;gap:calc(5 * var(--u)) calc(6 * var(--u));margin:calc(10 * var(--u)) 0 auto}
-  .marks span{display:flex;align-items:center;gap:calc(4 * var(--u));font:600 calc(9.5 * var(--u))/1 var(--sans);color:#d8d8d8;white-space:nowrap}
-  .marks svg{width:calc(10 * var(--u));height:calc(10 * var(--u));flex:none}
-  .scard .bar{margin-top:calc(8 * var(--u));display:flex;align-items:center;justify-content:space-between;height:calc(26 * var(--u));padding:0 calc(10 * var(--u));border-radius:calc(6 * var(--u));background:var(--text);color:var(--ink);font:600 calc(11 * var(--u))/1 var(--sans);text-decoration:none;transition:transform .2s var(--ease)}
-  .scard .bar:hover{transform:translateY(-1px)}
-  .scard.feed{background:radial-gradient(120% 90% at 30% 20%,#3a3a3a 0%,#161616 55%,#0b0b0b 100%);padding:calc(10 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u))}
-  .scard.feed::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px);pointer-events:none}
-  .feed .top{display:flex;justify-content:space-between;font:600 calc(9.5 * var(--u))/1 var(--sans);color:#cfcfcf;padding-bottom:calc(7 * var(--u));border-bottom:1px solid var(--line2)}
-  .feed .bottom{margin-top:auto;text-align:right;position:relative;z-index:1}
-  .feed .bottom small{margin-left:auto;max-width:calc(120 * var(--u))}
 
-  .h-growth{left:calc(1216 * var(--u));top:calc(258 * var(--u));display:flex;align-items:center;gap:calc(10 * var(--u));height:calc(44 * var(--u));padding:0 calc(6 * var(--u)) 0 calc(16 * var(--u));border-radius:999px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:600 calc(13 * var(--u))/1 var(--sans);z-index:2;white-space:nowrap}
-  .h-growth i{display:grid;place-items:center;width:calc(32 * var(--u));height:calc(32 * var(--u));border-radius:50%;background:var(--ink);color:var(--text)}
-  .h-growth svg{width:calc(14 * var(--u));height:calc(14 * var(--u))}
-  .h-avail{right:calc(57 * var(--u));top:calc(442 * var(--u));text-align:right;font:500 calc(24 * var(--u))/1.15 var(--sans);letter-spacing:-.02em;z-index:2}
-  .h-avail span{display:flex;align-items:center;justify-content:flex-end;gap:calc(8 * var(--u))}
-  .h-avail span::before{content:"";width:calc(9 * var(--u));height:calc(9 * var(--u));border-radius:50%;background:var(--ink)}
-  .h-out{right:calc(57 * var(--u));top:calc(612 * var(--u));width:calc(230 * var(--u));z-index:2}
-  .h-out .t{display:flex;justify-content:space-between;align-items:flex-end;font:500 calc(13 * var(--u))/1.3 var(--sans)}
-  .h-out .t b{display:block;font:640 calc(17 * var(--u))/1.1 var(--wide);font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase}
-  .h-out .t em{font-style:normal;color:var(--mute-ink)}
-  .ocard{position:relative;display:block;margin-top:calc(12 * var(--u));height:calc(196 * var(--u));border-radius:calc(10 * var(--u));overflow:hidden;background:var(--ink);color:var(--text);text-decoration:none}
-  .ocard .inner{position:absolute;inset:0;padding:calc(16 * var(--u));display:flex;flex-direction:column;justify-content:flex-end;gap:calc(10 * var(--u));background:radial-gradient(100% 80% at 62% 45%,#2c2c2c,#0d0d0d 70%);transform-origin:62% 45%;transition:transform .7s var(--ease)}
-  .ocard:hover .inner{transform:scale(1.06)}
-  .orow,.orow .track{display:block}
-  .ocard .fig{display:block;margin-bottom:auto;font:640 calc(40 * var(--u))/1 var(--wide);font-stretch:118%;letter-spacing:-.04em}
-  .ocard .fig small{display:block;margin-top:calc(6 * var(--u));font:500 calc(11 * var(--u))/1.3 var(--sans);letter-spacing:0;color:#c9c9c9;max-width:calc(140 * var(--u))}
-  .orow small{display:flex;justify-content:space-between;font:500 calc(11 * var(--u))/1 var(--sans);color:#c9c9c9;margin-bottom:calc(5 * var(--u))}
-  .orow small b{color:var(--text);font-weight:600}
-  .orow .track{height:calc(8 * var(--u));border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
-  .orow .track i{display:block;height:100%;border-radius:inherit;background:var(--text)}
-  .orow.b .track i{background:#8d8d8d}
-  .orow .track i.w99{width:99.3%}
-  .ocard .go{position:absolute;right:calc(12 * var(--u));top:calc(12 * var(--u));display:grid;place-items:center;width:calc(38 * var(--u));height:calc(38 * var(--u));border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .45s var(--ease)}
-  .ocard .go svg{width:calc(14 * var(--u));height:calc(14 * var(--u))}
-  .ocard:hover .go{transform:rotate(45deg)}
-  .oline{margin-top:calc(12 * var(--u));height:2px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
-  .oline i{display:block;height:100%;width:100%;background:#fff;transform-origin:left}
-  .h-out .oline{background:rgba(17,17,17,.18)}
-  .h-out .oline i{background:var(--ink)}
 
   /* ========== BAR ========== */
   .bar-strip{height:calc(111 * var(--u));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 calc(57 * var(--u));border-bottom:1px solid var(--line);font:700 max(calc(14 * var(--u)),11px)/1 var(--wide);font-stretch:130%;letter-spacing:.08em;text-transform:uppercase}
@@ -303,25 +258,27 @@
   .side h3{font:640 max(calc(26 * var(--u)),20px)/1.05 var(--wide);font-stretch:118%;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:calc(22 * var(--u))}
   .side li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:max(calc(15 * var(--u)),15px)}
   .side.light li{border-top-color:rgba(0,0,0,.12)}
-  .side li::before{content:"—";color:var(--mute)}
-  .side.light li::before{color:var(--mute-ink)}
+  .side li::before{content:"";flex:none;width:12px;height:1px;margin-top:.75em;background:var(--mute)}
+  .side.light li::before{background:var(--mute-ink)}
 
   /* Packages */
-  .tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(14 * var(--u));align-items:stretch}
+  .tickets{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(14 * var(--u));align-items:stretch}
   .ticket{border-radius:calc(14 * var(--u));padding:calc(30 * var(--u));background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .45s var(--ease)}
   .ticket:hover{transform:translateY(calc(-6 * var(--u)))}
   .ticket.main{background:var(--text);color:var(--ink);border-color:transparent}
   .ticket .top{display:flex;justify-content:space-between;align-items:center}
   .ticket h3{font:640 max(calc(24 * var(--u)),20px)/1 var(--wide);font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase}
   .ticket .tag{font:600 12px/1 var(--sans);padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--text)}
+  .ticket .tag.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+  .ticket{padding:calc(36 * var(--u))}
+  .ticket .desc{margin-top:auto;padding-top:calc(22 * var(--u));border-top:1px solid var(--line);font-size:max(calc(16 * var(--u)),15px);line-height:1.55;color:#d0d0d0}
+  .ticket.main .desc{border-top-color:rgba(0,0,0,.14);color:#2a2a2a}
+  .ticket .note a{color:inherit;text-underline-offset:2px}
+  .ticket .note{margin-bottom:calc(26 * var(--u))}
   .ticket .kind{margin-top:8px;color:var(--mute);font-size:max(calc(14 * var(--u)),14px)}
   .ticket.main .kind,.ticket.main .note{color:var(--mute-ink)}
   .price{margin-top:calc(34 * var(--u));font:640 max(calc(34 * var(--u)),26px)/1 var(--wide);font-stretch:118%;letter-spacing:-.04em;white-space:nowrap}
   .ticket .note{margin-top:8px;color:#bdbdbd;font-size:max(calc(14 * var(--u)),14px);min-height:2.9em}
-  .ticket ul{margin-top:calc(22 * var(--u));border-top:1px solid var(--line)}
-  .ticket.main ul{border-top-color:rgba(0,0,0,.14)}
-  .ticket li{padding:10px 0;font-size:max(calc(15 * var(--u)),15px);display:flex;gap:10px}
-  .ticket li::before{content:"✓";font-weight:700}
   .fees{margin-top:calc(14 * var(--u));border:1px solid var(--line2);border-radius:calc(14 * var(--u));padding:calc(30 * var(--u))}
   .fees h3{font:640 max(calc(20 * var(--u)),18px)/1.1 var(--wide);font-stretch:118%;text-transform:uppercase;letter-spacing:-.02em}
   .fees p{margin-top:10px;color:#c4c4c4;max-width:calc(900 * var(--u))}
@@ -379,13 +336,32 @@
   .sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none}
   .sticky-cta .btn{width:100%;box-shadow:0 12px 30px -10px rgba(0,0,0,.7)}
 
+  /* ========== Skeletons ========== */
+  .sk{display:inline-block;vertical-align:middle;height:.72em;min-height:9px;width:6em;border-radius:999px;background:rgba(255,255,255,.13)}
+  .sk.w-xs{width:3em}.sk.w-s{width:4.5em}.sk.w-m{width:6.5em}.sk.w-l{width:9em}.sk.full{display:block;width:100%;height:100%}
+  .calc .inputs .sk,.side.light .sk,.pilot .sk{background:rgba(0,0,0,.12)}
+  .sk.load{background:linear-gradient(90deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.2) 45%,rgba(255,255,255,.07) 90%) 0 0/250% 100%;animation:shimmer 1.4s linear infinite}
+  @keyframes shimmer{from{background-position:100% 0}to{background-position:-150% 0}}
+  .readout .row b .sk{height:.6em}
+  .fr .sk.r{justify-self:end}
+  footer .sk{height:.9em;background:rgba(255,255,255,.12)}
+  .skel{position:absolute;inset:0;pointer-events:none;transition:opacity .5s}
+  .skel span{position:absolute;left:50%;transform:translateX(-50%);border-radius:calc(14 * var(--u));background:linear-gradient(90deg,rgba(0,0,0,.06) 0%,rgba(0,0,0,.13) 45%,rgba(0,0,0,.06) 90%) 0 0/250% 100%;animation:shimmer 1.6s linear infinite}
+  .skel .sk-card{top:30%;width:28%;height:17%}
+  .skel .sk-box{top:49%;width:52%;height:47%}
+  .scene .fallback{opacity:0}
+  .scene.ready .skel,.scene.failed .skel{opacity:0}
+  .scene.failed .fallback{opacity:1;transition:opacity .4s}
+  html:not(.js) .skel{display:none}
+  html:not(.js) .scene .fallback{opacity:1}
+
   /* ========== One column (phones and small tablets) ========== */
   @media (max-width:1099px){
     :root{--u:min(calc(100vw / 600), 1.2px)}
     .final h2{font-size:calc(64 * var(--u))}
     .hero{height:auto;display:flex;flex-direction:column;padding:calc(16 * var(--u)) calc(16 * var(--u)) calc(26 * var(--u))}
     .hero > *{position:relative;left:auto!important;right:auto!important;top:auto!important}
-    .h-date,.h-avail{display:none}
+    .h-date{display:none}
     .topline{display:flex}
     .pill{order:1;align-self:flex-start;max-width:calc(100% - 52px)}
     .h-contact{order:1;position:absolute!important;right:calc(16 * var(--u))!important;top:calc(16 * var(--u))!important;left:auto!important;width:44px;height:44px;border-radius:50%}
@@ -399,9 +375,6 @@
     .steps-row{top:auto;bottom:calc(22 * var(--u));gap:calc(12 * var(--u));flex-wrap:nowrap;padding:0 12px;font-size:calc(10.5 * var(--u))}
     .plate{bottom:calc(52 * var(--u))!important}
     .motion-toggle{top:calc(14 * var(--u));right:calc(14 * var(--u))}
-    .h-growth{order:6;align-self:flex-start;margin-top:calc(20 * var(--u))}
-    .h-stats{order:7;width:auto;height:calc(208 * var(--u));margin-top:calc(14 * var(--u))}
-    .h-out{order:8;width:auto;margin-top:calc(24 * var(--u))}
     .bar-strip{grid-template-columns:auto 1fr auto;gap:10px;padding:0 calc(16 * var(--u));height:72px}
     .bar-strip .mid span{display:none}
     .bar-strip .mid{justify-self:center}
@@ -430,6 +403,7 @@
     .kpi:nth-child(-n+2){border-top:0}
     .kpi:nth-child(2n){border-left:1px solid var(--line)}
     .tickets{grid-template-columns:1fr}
+    .skel .sk-card{top:24%;width:30%}
     .fees ul{grid-template-columns:1fr}
     .fr{grid-template-columns:1fr auto;gap:4px 12px}
     .fr .track{grid-column:1 / -1;grid-row:2}
@@ -445,7 +419,6 @@
     .pill a{font-size:13px;padding:0 12px}
     .pill{height:44px}
     .plate b{font-size:calc(22 * var(--u))}
-    .scard small,.marks span,.feed .top{font-size:calc(10.5 * var(--u))}
     .steps,.kpis{grid-template-columns:1fr}
     .step,.kpi{border-left:0!important;border-top:1px solid var(--line)!important}
     .step:first-child,.kpi:first-child{border-top:0!important}
@@ -465,6 +438,7 @@
     *,*::before,*::after{transition:none!important}
     .js .hero [data-in],.js .h-title .ln > span{opacity:1;transform:none;animation:none}
     .fall.pre .bar{transform:none}
+    .sk.load,.skel span{animation:none}
   }
   @media print{.sticky-cta,.motion-toggle{display:none}.js .hero [data-in]{opacity:1}}
 </style>
@@ -509,45 +483,6 @@
     <p class="agree" data-in>Откроется WhatsApp. Пиши, если тебе есть 18 лет. Данные обрабатываем по <a href="/privacy.html">политике конфиденциальности</a>.</p>
   </div>
 
-  <div class="h-stats" data-in>
-    <div class="scard dark">
-      <span class="big"><span data-load-count="3">3</span></span>
-      <small>места в пилоте</small>
-      <ul class="marks" aria-label="Категории, с которыми работаем">
-        <li><span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Уход</span></li>
-        <li><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6 6 2l4.5 4v4.5h-9Z" fill="currentColor"/></svg>Дом</span></li>
-        <li><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10M3 3.5v5M9 3.5v5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>Спорт</span></li>
-        <li><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 7.4 4.6l3.3.3-2.5 2.2.8 3.3L6 8.7l-3 1.7.8-3.3L1.3 4.9l3.3-.3Z" fill="currentColor"/></svg>Дети 3+</span></li>
-        <li><span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="3" cy="4" r="1.2" fill="currentColor"/><circle cx="9" cy="4" r="1.2" fill="currentColor"/><circle cx="4.6" cy="2" r="1.1" fill="currentColor"/><circle cx="7.4" cy="2" r="1.1" fill="currentColor"/><ellipse cx="6" cy="8" rx="2.6" ry="2.2" fill="currentColor"/></svg>Питомцы</span></li>
-        <li><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 5h8v3.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM1 5h10" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>Кухня</span></li>
-      </ul>
-      <a class="bar js-wa" data-wa="pilot-hero" href="#">Записаться <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="scard feed">
-      <div class="top"><span>Процесс · 4 шага</span><span>по плану</span></div>
-      <div class="bottom">
-        <span class="big">6–<span data-load-count="8">8</span></span>
-        <small>недель от идеи до магазина на Kaspi</small>
-      </div>
-    </div>
-  </div>
-
-  <p class="h-growth" data-in>Бренд на твоё имя <i aria-hidden="true"><svg><use href="#i-check"/></svg></i></p>
-  <p class="h-avail" data-in>Набираем пилот<span>3 блогера</span></p>
-
-  <div class="h-out" data-in>
-    <div class="t"><div>Модель партии<b>Предзаказ → закупка</b></div><em>[допущения]</em></div>
-    <a class="ocard" href="#numbers" aria-label="Модель партии: предзаказ 816 тысяч тенге покрывает закупку 810 тысяч. Перейти к цифрам">
-      <span class="inner" aria-hidden="true">
-        <span class="fig">≈100%<small>предзаказ покрывает закупку</small></span>
-        <span class="orow"><small>Предзаказ, 120 шт. <b>816 тыс. ₸</b></small><span class="track"><i></i></span></span>
-        <span class="orow b"><small>Закупка партии <b>810 тыс. ₸</b></small><span class="track"><i class="w99"></i></span></span>
-      </span>
-      <span class="go" aria-hidden="true"><svg><use href="#i-arr"/></svg></span>
-    </a>
-    <div class="oline" aria-hidden="true"><i id="oline"></i></div>
-  </div>
-
   <div class="h-visual" id="visual" data-in="visual">
     <div class="scene" id="scene">
       <div class="fallback" aria-hidden="true">
@@ -560,6 +495,7 @@
           <path d="M180 560 120 470 320 380 382 470Z" fill="#9b9b9b"/><path d="M584 560 644 470 444 380 382 470Z" fill="#6e6e6e"/>
         </svg>
       </div>
+      <div class="skel" aria-hidden="true"><span class="sk-card"></span><span class="sk-box"></span></div>
       <div class="mount" id="r3f" aria-hidden="true"></div>
     </div>
     <button class="motion-toggle" id="motion" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Пауза</span></button>
@@ -576,13 +512,13 @@
 
 <section class="statement" id="manifest" aria-label="Зачем свой бренд">
   <p class="say" id="say">Подписчики спрашивают, чем ты пользуешься, и ты отправляешь им ссылку на чужой бренд. Реклама приносит деньги один раз, а свой товар продаётся на Kaspi и после того, как сторис исчезли.</p>
-  <p class="sub">Производитель, упаковка, предзаказ и магазин — под ключ.<br><span>Партию закупаем на деньги предзаказа.</span></p>
+  <p class="sub">Производитель, упаковка, предзаказ и магазин под ключ.<br><span>Партию закупаем на деньги предзаказа.</span></p>
 </section>
 
 <section class="trust" aria-labelledby="trust-h">
   <div class="panel" id="panel">
     <div class="t-left">
-      <h2 id="trust-h"><span>Бренд,</span><span>магазин</span><span>и выручка —</span><span>твои</span></h2>
+      <h2 id="trust-h"><span>Твой бренд,</span><span>твой магазин,</span><span>твоя</span><span>выручка</span></h2>
       <span class="glass g1" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none" stroke="#f4f4f4" stroke-width="2" stroke-linecap="round"><path d="M15 4v22M5.5 9.5l19 11M24.5 9.5l-19 11"/></svg></span>
       <span class="glass g2" aria-hidden="true"><svg viewBox="0 0 30 30" fill="#f4f4f4"><circle cx="9" cy="9" r="3.2"/><circle cx="21" cy="9" r="3.2"/><circle cx="9" cy="21" r="3.2"/><circle cx="21" cy="21" r="3.2"/></svg></span>
       <p>Магазин на Kaspi открываем на твоё ИП, товарный знак регистрируем на тебя, а выручка от Kaspi приходит на твой счёт. Даже если мы перестанем работать вместе.</p>
@@ -604,7 +540,7 @@
       </div>
       <div class="tc money" id="money">
         <span class="n"><span data-trust-count="100">100</span>%</span>
-        <span class="cap">выручки Kaspi — на твой счёт</span>
+        <span class="cap">выручки Kaspi приходит на твой счёт</span>
         <svg class="seal" viewBox="0 0 160 160" aria-hidden="true">
           <defs><path id="seal-arc" d="M80 80m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
           <g fill="none" stroke="#f4f4f4" stroke-width="1.6" stroke-linecap="round">
@@ -675,10 +611,10 @@
         </div>
       </div>
       <div class="readout" aria-live="polite">
-        <div class="row"><small>Увидят анонс</small><b id="views">—</b></div>
-        <div class="row"><small>Предзаказов с одного прогрева</small><b id="orders">—</b></div>
-        <div class="row"><small>Деньги с предзаказа</small><b id="rev">—</b></div>
-        <div class="row total"><small>Хватит на партию</small><b id="units">—</b></div>
+        <div class="row"><small>Увидят анонс</small><b id="views"><span class="sk load w-m" aria-hidden="true"></span><span class="sr">Считаем</span></b></div>
+        <div class="row"><small>Предзаказов с одного прогрева</small><b id="orders"><span class="sk load w-m" aria-hidden="true"></span><span class="sr">Считаем</span></b></div>
+        <div class="row"><small>Деньги с предзаказа</small><b id="rev"><span class="sk load w-m" aria-hidden="true"></span><span class="sr">Считаем</span></b></div>
+        <div class="row total"><small>Хватит на партию</small><b id="units"><span class="sk load w-m" aria-hidden="true"></span><span class="sr">Считаем</span></b></div>
         <p class="disc">Это грубый ориентир, доход он не гарантирует. Итог зависит от товара, доверия аудитории и прогрева.</p>
       </div>
     </div>
@@ -700,7 +636,7 @@
 
     <figure class="fall" id="fall">
       <figcaption><h3>Куда уходят деньги с партии</h3><p>Наведи на строку или выбери её клавишей Tab, чтобы увидеть долю от выручки.</p></figcaption>
-      <div class="fall-rows" role="list"></div>
+      <div class="fall-rows" role="list"><div class="fr" aria-hidden="true"><span class="sk load w-m"></span><span class="track"><span class="sk load full"></span></span><span class="sk load w-s r"></span></div><div class="fr" aria-hidden="true"><span class="sk load w-m"></span><span class="track"><span class="sk load full"></span></span><span class="sk load w-s r"></span></div><div class="fr" aria-hidden="true"><span class="sk load w-m"></span><span class="track"><span class="sk load full"></span></span><span class="sk load w-s r"></span></div><div class="fr" aria-hidden="true"><span class="sk load w-m"></span><span class="track"><span class="sk load full"></span></span><span class="sk load w-s r"></span></div><div class="fr" aria-hidden="true"><span class="sk load w-m"></span><span class="track"><span class="sk load full"></span></span><span class="sk load w-s r"></span></div><div class="fr" aria-hidden="true"><span class="sk load w-m"></span><span class="track"><span class="sk load full"></span></span><span class="sk load w-s r"></span></div><div class="fr" aria-hidden="true"><span class="sk load w-m"></span><span class="track"><span class="sk load full"></span></span><span class="sk load w-s r"></span></div></div>
       <div class="fall-tip" id="fallTip" role="status" aria-live="polite"></div>
     </figure>
     <p class="assume">Допущения: цена на Kaspi 8&nbsp;000&nbsp;₸, предзаказ на 15% дешевле, себестоимость с упаковкой 2&nbsp;700&nbsp;₸, комиссия Kaspi 12,5% (зависит от категории), Kaspi Доставка 930&nbsp;₸ за заказ, курьер для предзаказа 1&nbsp;200&nbsp;₸, налог блогера на упрощёнке 4%.</p>
@@ -713,9 +649,9 @@
       <table>
         <thead><tr><th scope="col">№</th><th scope="col">Бренд и блогер</th><th scope="col" class="r">Выручка за 30 дней</th><th scope="col" class="r">Рост за месяц</th></tr></thead>
         <tbody>
-          <tr><td class="rank">01</td><td class="free">Свободно</td><td class="r">—</td><td class="r">—</td></tr>
-          <tr><td class="rank">02</td><td class="free">Свободно</td><td class="r">—</td><td class="r">—</td></tr>
-          <tr><td class="rank">03</td><td class="free">Свободно</td><td class="r">—</td><td class="r">—</td></tr>
+          <tr><td class="rank">01</td><td class="free">Свободно</td><td class="r"><span class="sk w-s" aria-hidden="true"></span><span class="sr">нет данных</span></td><td class="r"><span class="sk w-xs" aria-hidden="true"></span><span class="sr">нет данных</span></td></tr>
+          <tr><td class="rank">02</td><td class="free">Свободно</td><td class="r"><span class="sk w-s" aria-hidden="true"></span><span class="sr">нет данных</span></td><td class="r"><span class="sk w-xs" aria-hidden="true"></span><span class="sr">нет данных</span></td></tr>
+          <tr><td class="rank">03</td><td class="free">Свободно</td><td class="r"><span class="sk w-s" aria-hidden="true"></span><span class="sr">нет данных</span></td><td class="r"><span class="sk w-xs" aria-hidden="true"></span><span class="sr">нет данных</span></td></tr>
         </tbody>
       </table>
       <div class="board-foot">
@@ -733,7 +669,7 @@
     </div>
     <div class="split">
       <div class="side">
-        <h3>Мы — за кадром</h3>
+        <h3>Мы за кадром</h3>
         <ul>
           <li>Ищем производителя и заказываем образцы</li>
           <li>Название, упаковка, фото и видео для карточки</li>
@@ -744,7 +680,7 @@
         </ul>
       </div>
       <div class="side light">
-        <h3>Ты — в кадре</h3>
+        <h3>Ты в кадре</h3>
         <ul>
           <li>Выбираешь товар из готовых вариантов</li>
           <li>Утверждаешь название и упаковку</li>
@@ -763,25 +699,18 @@
     </div>
     <div class="tickets">
       <article class="ticket">
-        <div class="top"><h3>Test Drive</h3></div>
-        <p class="kind">Чтобы попробовать без большого риска</p>
+        <div class="top"><h3>Test Drive</h3><span class="tag ghost">Первый шаг</span></div>
+        <p class="kind">Чтобы проверить идею без большого риска</p>
         <div class="price">от 80 000 ₸</div>
-        <div class="note">Оплата один раз</div>
-        <ul><li>Разбор аудитории</li><li>3 идеи товара</li><li>Расчёт прибыли по каждой</li><li>Образцы лучшего варианта</li></ul>
+        <div class="note">Оплата один раз, по <a href="/offer.html">публичной оферте</a></div>
+        <p class="desc">Разбираем, о чём тебя спрашивает аудитория, предлагаем 3 идеи товара с расчётом прибыли по каждой и заказываем образцы лучшего варианта.</p>
       </article>
       <article class="ticket main">
         <div class="top"><h3>Launch</h3><span class="tag">Основной</span></div>
-        <p class="kind">Основной пакет</p>
+        <p class="kind">Свой товар на Kaspi под ключ</p>
         <div class="price">от 300 000 ₸</div>
         <div class="note">Плюс 7% с выручки товара в течение 12 месяцев</div>
-        <ul><li>Всё из Test Drive</li><li>Название и упаковка</li><li>Предзаказ и сценарии сторис</li><li>Первая партия и отправка заказов</li><li>Магазин на Kaspi</li></ul>
-      </article>
-      <article class="ticket">
-        <div class="top"><h3>Scale</h3></div>
-        <p class="kind">Когда товар уже продаётся</p>
-        <div class="price">от 100 000 ₸</div>
-        <div class="note">В месяц или процент с продаж, на выбор</div>
-        <ul><li>Ведение магазина на Kaspi</li><li>Повторные партии</li><li>Новые товары в линейке</li><li>Отчёты и аналитика</li></ul>
+        <p class="desc">Всё из Test Drive, а ещё название и упаковка, предзаказ со сценариями сторис, первая партия с отправкой заказов и магазин на Kaspi на твоё ИП.</p>
       </article>
     </div>
     <div class="fees">
@@ -794,7 +723,7 @@
         <li><b>Налоги</b> со своей выручки платит ИП по своему налоговому режиму.</li>
         <li><b>Первичный расчёт в WhatsApp</b> бесплатный и ни к чему не обязывает.</li>
       </ul>
-      <p class="ref">Условия возврата денег описаны на странице <a href="/refund.html">«Возврат»</a>.</p>
+      <p class="ref">Ведение магазина и повторные партии после запуска обсуждаем отдельно, когда товар начнёт продаваться. Условия возврата денег описаны на странице <a href="/refund.html">«Возврат»</a>.</p>
     </div>
   </div>
 </section>
@@ -836,17 +765,17 @@
           <p>Бренд, магазин и покупатели остаются за тобой, даже если мы перестанем работать вместе. В договоре это закреплено так:</p>
           <ul>
             <li><b>Магазин на Kaspi открывается на твоё ИП</b> через Kaspi Pay, поэтому деньги от Kaspi приходят на твой счёт. Нам ты даёшь доступ сотрудника к кабинету продавца и можешь закрыть его в любой момент.</li>
-            <li><b>Товарный знак регистрируем на тебя.</b> Мы готовим заявку в НИИС (Казпатент), пошлины ты платишь напрямую. Экспертиза идёт до 7 месяцев, ускоренная — 3 месяца.</li>
+            <li><b>Товарный знак регистрируем на тебя.</b> Мы готовим заявку в НИИС (Казпатент), пошлины ты платишь напрямую. Экспертиза идёт до 7 месяцев, ускоренная занимает 3 месяца.</li>
             <li><b>Название, логотип, макеты упаковки, фото и тексты карточек</b> после оплаты этапа передаём тебе вместе с исходниками и исключительными правами.</li>
             <li><b>Контакты производителя и условия закупки</b> тоже твои: партию можно заказать и без нас.</li>
-            <li><b>Наш доход</b> — оплата пакета, а в Launch ещё 7% с выручки запущенного товара в течение 12 месяцев после старта продаж, как в расчёте выше. Считаем по выписке из Kaspi Магазина, с других твоих товаров ничего не берём.</li>
+            <li><b>Наш доход:</b> оплата пакета, а в Launch ещё 7% с выручки запущенного товара в течение 12 месяцев после старта продаж, как в расчёте выше. Считаем по выписке из Kaspi Магазина, с других твоих товаров ничего не берём.</li>
             <li><b>Выйти из договора</b> можно, предупредив за 30 дней. Мы передаём всё, что сделали, а бренд и магазин остаются у тебя.</li>
           </ul>
           <p>Если ИП ещё нет, поможем открыть его онлайн через eGov. Kaspi подключает к Магазину тех, кто принимает оплату через Kaspi Pay хотя бы 20 дней за последние 2 месяца. Поэтому Kaspi Pay на твоё ИП подключаем в первую же неделю и принимаем на него оплату предзаказа: эти дни засчитываются.</p>
-          <p>Для Test Drive есть <a href="/offer.html">публичная оферта</a>, для Launch и Scale подписываем отдельный договор до начала работ.</p>
+          <p>Для Test Drive есть <a href="/offer.html">публичная оферта</a>, для Launch подписываем отдельный договор до начала работ.</p>
         </div>
       </details>
-      <details><summary>Нужно ли вкладывать свои деньги в товар?<span class="pm" aria-hidden="true"></span></summary><p>В закупку партии — нет: её оплачиваем деньгами предзаказа. Ты платишь за наш пакет и пошлины за товарный знак, а налоги с выручки платит твоё ИП. Полный список расходов есть в блоке <a href="#packages">«Пакеты и цены»</a>.</p></details>
+      <details><summary>Нужно ли вкладывать свои деньги в товар?<span class="pm" aria-hidden="true"></span></summary><p>В закупку партии не нужно: её оплачиваем деньгами предзаказа. Ты платишь за наш пакет и пошлины за товарный знак, а налоги с выручки платит твоё ИП. Полный список расходов есть в блоке <a href="#packages">«Пакеты и цены»</a>.</p></details>
       <details><summary>Что, если предзаказов будет мало?<span class="pm" aria-hidden="true"></span></summary><p>О пороге договариваемся заранее. Если его не набрали, возвращаем покупателям деньги и пробуем другой товар. Деньги на партию в этом случае никто не тратит, потеряно только время на один прогрев.</p></details>
       <details><summary>Сколько времени это займёт у меня?<span class="pm" aria-hidden="true"></span></summary><p>По нашей оценке, несколько часов в месяц: выбрать товар, утвердить упаковку и снять сторис по готовым сценариям.</p></details>
       <details><summary>Сколько ждать покупателям?<span class="pm" aria-hidden="true"></span></summary><p>По плану 4–6 недель от предзаказа до отправки. Точную дату называем до старта предзаказа, с запасом, и сообщаем подписчикам, если она сдвигается.</p></details>
@@ -867,8 +796,8 @@
   <div class="wrap">
     <div class="top"><b>OWNBOX</b><span>© <span id="y"></span> · Казахстан</span></div>
     <nav class="legal" aria-label="Документы"><a href="/about.html">О нас</a><a href="/about.html#requisites">Реквизиты</a><a href="/privacy.html">Политика конфиденциальности</a><a href="/offer.html">Публичная оферта</a><a href="/refund.html">Возврат</a><a href="/cookies.html">Cookie</a><a href="/licenses.html">Лицензии</a><a class="js-delete" href="/privacy.html#delete">Удалить мои данные</a><button type="button" class="js-consent">Настройки статистики</button></nav>
-    <p class="req">ИП <span class="ph">[ФИО]</span>, ИИН <span class="ph">[ИИН]</span>, <span class="ph">[юридический адрес]</span>. Реквизиты заполним после регистрации ИП.</p>
-    <p class="kaspi">Ownbox — независимый сервис. Мы не являемся официальным партнёром или представителем АО «Kaspi.kz». Kaspi и Kaspi.kz — товарные знаки их правообладателя.</p>
+    <p class="req">ИП <span class="sk w-m" aria-hidden="true"></span>, ИИН <span class="sk w-m" aria-hidden="true"></span>, адрес <span class="sk w-l" aria-hidden="true"></span>. Реквизиты заполним после регистрации ИП.</p>
+    <p class="kaspi">Ownbox является независимым сервисом. Мы не являемся официальным партнёром или представителем АО «Kaspi.kz». Kaspi и Kaspi.kz являются товарными знаками их правообладателя.</p>
   </div>
 </footer>
 

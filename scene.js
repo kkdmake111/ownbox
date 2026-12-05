@@ -9,7 +9,8 @@
   }
 
   async function start() {
-    if (!sceneEl || !mountEl || !hasWebGL()) return;
+    if (!sceneEl || !mountEl) return;
+    if (!hasWebGL()) { sceneEl.classList.add("failed"); return; }
     const THREE = await import("/vendor/three.module.min.js");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const TAU = Math.PI * 2;
@@ -173,4 +174,4 @@
     sceneEl.classList.add("ready");
   }
 
-  start().catch(() => { /* the SVG fallback stays visible */ });
+  start().catch(() => { if (sceneEl) sceneEl.classList.add("failed"); });   // the static SVG replaces the skeleton

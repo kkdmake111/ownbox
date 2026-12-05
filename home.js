@@ -93,9 +93,6 @@
       .forEach(function (el, i) {
         play(el, [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], 260 + i * 55, 800, { opacity: "1" });
       });
-    // The progress line draws in
-    var line = $("#oline");
-    if (line) line.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 1600, delay: 900, easing: EASE, fill: "both" });
     // Hero counters
     $$("[data-load-count]").forEach(function (el) { countUp(el, +el.getAttribute("data-load-count"), 1400, 500); });
   } else if (hero) {
@@ -158,7 +155,7 @@
     var v=r[1], left, w;
     if(r[2]){ left=0; w=v/rev; } else { run+=v; left=run/rev; w=-v/rev; }
     var share=Math.round(Math.abs(v)/rev*1000)/10;
-    var tipText = r[2]==="start" ? "100% — вся выручка" : (share.toString().replace('.',',')+'% выручки');
+    var tipText = r[2]==="start" ? "100%, вся выручка" : (share.toString().replace('.',',')+'% выручки');
     html+='<div class="fr'+(r[2]?' '+r[2]:'')+'" role="listitem" tabindex="0" data-tip="'+tipText+'" aria-label="'+r[0]+': '+(v<0?'минус ':'')+fmt(v)+', '+tipText+'">'
       +'<span class="lbl">'+r[0]+'</span><span class="track" aria-hidden="true"><span class="bar" style="left:'+(left*100)+'%;width:'+(w*100)+'%;transition-delay:'+(i*60)+'ms"></span></span>'
       +'<span class="val">'+(v<0?'− ':'')+fmt(v)+'</span></div>';
