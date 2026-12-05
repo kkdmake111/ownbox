@@ -355,29 +355,8 @@
   html:not(.js) .skel{display:none}
   html:not(.js) .scene .fallback{opacity:1}
 
-  /* ========== One column (phones and small tablets) ========== */
+  /* ========== Tablets and small laptops: sections below the first screen go to one column ========== */
   @media (max-width:1099px){
-    :root{--u:min(calc(100vw / 600), 1.2px)}
-    .final h2{font-size:calc(64 * var(--u))}
-    .hero{height:auto;display:flex;flex-direction:column;padding:calc(16 * var(--u)) calc(16 * var(--u)) calc(26 * var(--u))}
-    .hero > *{position:relative;left:auto!important;right:auto!important;top:auto!important}
-    .h-date{display:none}
-    .topline{display:flex}
-    .pill{order:1;align-self:flex-start;max-width:calc(100% - 52px)}
-    .h-contact{order:1;position:absolute!important;right:calc(16 * var(--u))!important;top:calc(16 * var(--u))!important;left:auto!important;width:44px;height:44px;border-radius:50%}
-    .h-contact .full{display:none}
-    .h-contact .ico{display:inline}
-    .h-title{order:2;margin-top:calc(46 * var(--u))}
-    .h-year{order:3;align-self:flex-end;margin-top:calc(-30 * var(--u))}
-    .h-about{order:4;width:auto;margin-top:calc(30 * var(--u))}
-    .h-visual{order:5;width:auto;height:calc(470 * var(--u));margin:calc(26 * var(--u)) calc(-16 * var(--u)) 0;overflow:hidden}
-    .plate{left:50%;top:auto;bottom:calc(66 * var(--u));transform:translateX(-50%);width:min(calc(320 * var(--u)),86%)}
-    .steps-row{top:auto;bottom:calc(22 * var(--u));gap:calc(12 * var(--u));flex-wrap:nowrap;padding:0 12px;font-size:calc(10.5 * var(--u))}
-    .plate{bottom:calc(52 * var(--u))!important}
-    .motion-toggle{top:calc(14 * var(--u));right:calc(14 * var(--u))}
-    .bar-strip{grid-template-columns:auto 1fr auto;gap:10px;padding:0 calc(16 * var(--u));height:72px}
-    .bar-strip .mid span{display:none}
-    .bar-strip .mid{justify-self:center}
     .statement{padding:90px 20px 110px}
     .statement .sub{margin-top:56px}
     .trust{padding:0 calc(16 * var(--u)) 90px}
@@ -403,10 +382,51 @@
     .kpi:nth-child(-n+2){border-top:0}
     .kpi:nth-child(2n){border-left:1px solid var(--line)}
     .tickets{grid-template-columns:1fr}
-    .skel .sk-card{top:24%;width:30%}
     .fees ul{grid-template-columns:1fr}
     .fr{grid-template-columns:1fr auto;gap:4px 12px}
     .fr .track{grid-column:1 / -1;grid-row:2}
+    .t-left p{font-size:max(calc(14.5 * var(--u)),14px)}
+    .tc .cap{font-size:max(calc(14 * var(--u)),13px)}
+    .tc.money .note{font-size:max(calc(12.5 * var(--u)),12px)}
+  }
+  /* Laptops and small windows (900–1099px): same composition as the 1440 artboard, with readable minimum sizes */
+  @media (min-width:900px) and (max-width:1099px){
+    .pill a{font-size:max(calc(14 * var(--u)),12px)}
+    .h-date{font-size:max(calc(13 * var(--u)),11px)}
+    .h-contact{font-size:max(calc(14 * var(--u)),12px)!important;height:max(calc(46 * var(--u)),36px)}
+    .label{font-size:max(calc(13 * var(--u)),11px)}
+    .h-about{width:max(calc(300 * var(--u)),220px)}
+    .h-about p.copy{font-size:max(calc(14 * var(--u)),13px)}
+    .h-about .btn{height:max(calc(46 * var(--u)),40px);font-size:max(calc(14 * var(--u)),13px);margin-top:calc(22 * var(--u))}
+    .h-year{font-size:max(calc(18 * var(--u)),13px)}
+    .steps-row{font-size:max(calc(13 * var(--u)),10px);gap:calc(16 * var(--u));letter-spacing:.05em}
+    .plate b{font-size:max(calc(25 * var(--u)),17px)}
+    .motion-toggle{top:calc(250 * var(--u))}
+  }
+  /* ========== First screen in one column (phones and tablets held upright) ========== */
+  @media (max-width:899px){
+    :root{--u:min(calc(100vw / 600), 1.2px)}
+    .final h2{font-size:calc(64 * var(--u))}
+    .hero{height:auto;display:flex;flex-direction:column;padding:calc(16 * var(--u)) calc(16 * var(--u)) calc(26 * var(--u))}
+    .hero > *{position:relative;left:auto!important;right:auto!important;top:auto!important}
+    .h-date{display:none}
+    .topline{display:flex}
+    .pill{order:1;align-self:flex-start;max-width:calc(100% - 52px)}
+    .h-contact{order:1;position:absolute!important;right:calc(16 * var(--u))!important;top:calc(16 * var(--u))!important;left:auto!important;width:44px;height:44px;border-radius:50%}
+    .h-contact .full{display:none}
+    .h-contact .ico{display:inline}
+    .h-title{order:2;margin-top:calc(46 * var(--u))}
+    .h-year{order:3;align-self:flex-end;margin-top:calc(-30 * var(--u))}
+    .h-about{order:4;width:auto;margin-top:calc(30 * var(--u))}
+    .h-visual{order:5;width:auto;height:calc(470 * var(--u));margin:calc(26 * var(--u)) calc(-16 * var(--u)) 0;overflow:hidden}
+    .plate{left:50%;top:auto;bottom:calc(66 * var(--u));transform:translateX(-50%);width:min(calc(320 * var(--u)),86%)}
+    .steps-row{top:auto;bottom:calc(22 * var(--u));gap:calc(12 * var(--u));flex-wrap:nowrap;padding:0 12px;font-size:calc(10.5 * var(--u))}
+    .plate{bottom:calc(52 * var(--u))!important}
+    .motion-toggle{top:calc(14 * var(--u));right:calc(14 * var(--u))}
+    .bar-strip{grid-template-columns:auto 1fr auto;gap:10px;padding:0 calc(16 * var(--u));height:72px}
+    .bar-strip .mid span{display:none}
+    .bar-strip .mid{justify-self:center}
+    .skel .sk-card{top:24%;width:30%}
   }
   @media (max-width:760px){
     :root{--u:calc(100vw / 390)}

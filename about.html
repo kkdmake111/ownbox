@@ -177,7 +177,15 @@
   footer .ph{background:rgba(255,255,255,.1)}
 
   /* ===== One column ===== */
-  @media (max-width:1099px){
+  /* Laptops and small windows (900–1099px): two-column first screen with readable minimum sizes */
+  @media (min-width:900px) and (max-width:1099px){
+    .h-date{font-size:max(calc(13 * var(--u)),11px)}
+    .h-contact{font-size:max(calc(14 * var(--u)),12px);height:max(calc(46 * var(--u)),36px);width:auto;padding:0 16px}
+    .h-copy{grid-template-columns:max(calc(300 * var(--u)),220px) max(calc(300 * var(--u)),220px)}
+    .h-title sup{font-size:max(calc(18 * var(--u)),13px)}
+  }
+  /* First screen in one column (phones and tablets held upright) */
+  @media (max-width:899px){
     :root{--u:min(calc(100vw / 600), 1.2px)}
     .hero{padding:16px 16px 28px}
     .h-date{display:none}
@@ -187,6 +195,9 @@
     .bar-strip{grid-template-columns:auto 1fr auto;gap:10px;padding:0 16px}
     .bar-strip .mid span{display:none}
     .bar-strip .mid{justify-self:center}
+  }
+  /* Sections below the first screen go to one column */
+  @media (max-width:1099px){
     .statement{padding:90px 20px 110px}
     .statement .sub{margin-top:56px}
     .sec{padding:80px 20px}
