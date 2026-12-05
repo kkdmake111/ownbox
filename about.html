@@ -11,7 +11,7 @@
 <link rel="icon" type="image/x-icon" href="/icons/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script src="/va.js"></script>
 <script defer src="/consent.js"></script>
 <style>
   :root{--black:#15171E;--ash-line:#313645;--ash:#A9AEC4;--white:#F8F8FF;--orange:#A6DCF5;--orange-hi:#CBEBFA;--blue:#8C92AC;--blue-hi:#B4B9CF;
@@ -167,18 +167,6 @@
     <p class="kaspi">Ownbox — независимый сервис. Мы не являемся официальным партнёром или представителем АО «Kaspi.kz». Kaspi и Kaspi.kz — товарные знаки их правообладателя.</p>
   </div>
 </footer>
-<script>
-  document.getElementById("y").textContent = new Date().getFullYear();
-  document.querySelectorAll(".js-wa").forEach(function (a) {
-    a.href = "https://wa.me/77777766917?text=" + encodeURIComponent("Привет! Хочу расчёт прибыли для своего бренда.");
-    a.target = "_blank"; a.rel = "noopener";
-    a.addEventListener("click", function () {
-      try {
-        window.va("event", { name: "whatsapp_click", data: { location: a.getAttribute("data-wa") || "page" } });
-        window.va("pageview", { route: "/goal/whatsapp", path: "/goal/whatsapp" });
-      } catch (e) {}
-    });
-  });
-</script>
+<script src="/site.js"></script>
 </body>
 </html>
