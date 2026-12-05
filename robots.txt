@@ -1,0 +1,5 @@
+# Ownbox: всё открыто для поисковых систем и ИИ-поиска
+User-agent: *
+Allow: /
+
+Sitemap: https://ownbox-kz.vercel.app/sitemap.xml

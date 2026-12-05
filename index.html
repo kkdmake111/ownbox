@@ -14,6 +14,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ownbox: свой бренд для блогеров на Kaspi</title>
 <meta name="description" content="Запускаем товар блогера на Kaspi под его именем: находим производителя, делаем упаковку и магазин, партию закупаем после предзаказа.">
+<link rel="canonical" href="https://ownbox-kz.vercel.app/">
+<meta property="og:url" content="https://ownbox-kz.vercel.app/">
+<meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Ownbox: твоё имя на коробке">
 <meta property="og:description" content="Свой товар на Kaspi под ключ. Партию закупаем после предзаказа.">
 <meta property="og:type" content="website">
@@ -36,6 +39,80 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="modulepreload" href="/vendor/three.module.min.js">
 <link rel="modulepreload" href="/vendor/motion.min.js">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ownbox-kz.vercel.app/#org",
+   "name": "Ownbox",
+   "url": "https://ownbox-kz.vercel.app/",
+   "logo": "https://ownbox-kz.vercel.app/icons/android-chrome-512x512.png",
+   "slogan": "Твоё имя на коробке",
+   "areaServed": {
+    "@type": "Country",
+    "name": "Казахстан"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+77777766917",
+    "contactType": "customer service",
+    "availableLanguage": [
+     "ru"
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://ownbox-kz.vercel.app/#site",
+   "url": "https://ownbox-kz.vercel.app/",
+   "name": "Ownbox",
+   "inLanguage": "ru",
+   "publisher": {
+    "@id": "https://ownbox-kz.vercel.app/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://ownbox-kz.vercel.app/#service",
+   "name": "Запуск собственного товара блогера на Kaspi",
+   "serviceType": "Запуск бренда на маркетплейсе",
+   "provider": {
+    "@id": "https://ownbox-kz.vercel.app/#org"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Казахстан"
+   },
+   "description": "Находим производителя, делаем название и упаковку, открываем магазин на Kaspi на ИП блогера. Партию закупаем на деньги предзаказа.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Test Drive",
+     "description": "Разбор аудитории, 3 идеи товара с расчётом прибыли, образцы лучшего варианта",
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "minPrice": 80000,
+      "priceCurrency": "KZT"
+     },
+     "url": "https://ownbox-kz.vercel.app/offer.html"
+    },
+    {
+     "@type": "Offer",
+     "name": "Launch",
+     "description": "Всё из Test Drive, название и упаковка, предзаказ, первая партия и магазин на Kaspi. Плюс 7% с выручки товара в течение 12 месяцев",
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "minPrice": 300000,
+      "priceCurrency": "KZT"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <script src="/va.js"></script>
 <script defer src="/consent.js"></script>
 <style>
@@ -50,6 +127,7 @@
     --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
     --wide:"Ownbox Wide","Inter Tight","Helvetica Neue",Arial,sans-serif;
     --ease:cubic-bezier(.23,1,.32,1);
+    --accent:#2C2D33; --accent-hi:#3B3C44;   /* buttons only: a slightly cool dark grey, white text 13:1 */
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -70,10 +148,10 @@
   .btn:hover{transform:translateY(-1px)}
   .btn:active{transform:translateY(0) scale(.98)}
   .btn .arr{font-size:1.1em;line-height:1}
-  .btn-black{background:var(--ink);color:var(--text)}
-  .btn-black:hover{background:#2a2a2a}
-  .btn-white{background:var(--text);color:var(--ink)}
-  .btn-white:hover{background:#fff}
+  .btn-black,.btn-white{background:var(--accent);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+  .btn-black:hover,.btn-white:hover{background:var(--accent-hi)}
+  .btn:focus-visible{outline-color:var(--text)}
+  .hero .btn:focus-visible,.pilot .btn:focus-visible{outline-color:var(--ink)}
   .btn-line{border:1px solid var(--line2);color:var(--text);background:transparent}
   .btn-line:hover{border-color:var(--text)}
 
@@ -145,10 +223,6 @@
   .t-left h2{font:500 calc(55 * var(--u))/1.02 var(--sans);letter-spacing:-.04em}
   .t-left h2 span{display:block}
   .t-left p{max-width:calc(360 * var(--u));font:500 calc(14.5 * var(--u))/1.5 var(--sans);color:#bdbdbd}
-  .glass{position:absolute;width:calc(88 * var(--u));height:calc(88 * var(--u));border-radius:calc(12 * var(--u));display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-  .glass svg{width:calc(30 * var(--u));height:calc(30 * var(--u))}
-  .glass.g1{left:calc(248 * var(--u));top:calc(-18 * var(--u))}
-  .glass.g2{left:calc(236 * var(--u));top:calc(150 * var(--u))}
   .t-cards{display:flex;gap:calc(14 * var(--u));align-items:stretch}
   .tc{flex:none;height:calc(326 * var(--u));border-radius:calc(8 * var(--u));padding:calc(20 * var(--u));display:flex;flex-direction:column;transition:transform .45s var(--ease)}
   .tc:hover{transform:translateY(calc(-6 * var(--u)))}
@@ -362,8 +436,6 @@
     .trust{padding:0 calc(16 * var(--u)) 90px}
     .panel{height:auto;grid-template-columns:1fr;padding:28px 20px;gap:28px}
     .t-left{gap:22px}
-    .glass.g2{display:none}
-    .glass.g1{left:auto;right:0;top:-6px}
     .t-cards{flex-direction:column}
     .tc{width:auto!important;height:auto;min-height:280px}
     .tc.cert{display:none}
@@ -539,8 +611,6 @@
   <div class="panel" id="panel">
     <div class="t-left">
       <h2 id="trust-h"><span>Твой бренд,</span><span>твой магазин,</span><span>твоя</span><span>выручка</span></h2>
-      <span class="glass g1" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none" stroke="#f4f4f4" stroke-width="2" stroke-linecap="round"><path d="M15 4v22M5.5 9.5l19 11M24.5 9.5l-19 11"/></svg></span>
-      <span class="glass g2" aria-hidden="true"><svg viewBox="0 0 30 30" fill="#f4f4f4"><circle cx="9" cy="9" r="3.2"/><circle cx="21" cy="9" r="3.2"/><circle cx="9" cy="21" r="3.2"/><circle cx="21" cy="21" r="3.2"/></svg></span>
       <p>Магазин на Kaspi открываем на твоё ИП, товарный знак регистрируем на тебя, а выручка от Kaspi приходит на твой счёт. Даже если мы перестанем работать вместе.</p>
     </div>
     <div class="t-cards">
