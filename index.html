@@ -4,6 +4,7 @@
   Сетка: артборд 1440, единица u = min(100vw / 1440, 1.333px); до 1099px страница идёт в одну колонку.
   Шрифты: Inter Tight и Roboto Flex (широкое начертание вместо Archivo: в Archivo нет кириллицы), /fonts.
   3D-коробка: three.js r169 (/vendor) в /scene.js. Анимации: WAAPI в /home.js, прокрутка и Motion 15 в /scroll.js.
+  Блок «Как это работает»: толпа в /crowd.js, иллюстрации Open Peeps (Pablo Stanley, CC0) в /peeps.
   Всё отдаётся с нашего домена; встроенных скриптов нет (CSP в /vercel.json).
   Аналитика: Vercel Web Analytics из /consent.js только после согласия; цель whatsapp_click.
   Контакт: WhatsApp +7 777 776 69 17 (переменная WHATSAPP в /home.js).
@@ -215,6 +216,56 @@
   .statement .say .wd{color:var(--grey)}
   .statement .sub{margin-top:calc(150 * var(--u));font:500 max(calc(23 * var(--u)),17px)/1.35 var(--sans);letter-spacing:-.01em}
   .statement .sub span{color:var(--mute)}
+
+  /* ========== CROWD: a question pops over someone, the product flies to them, a preorder comes back (crowd.js) ========== */
+  .crowd-sec{position:relative;overflow:hidden;background:var(--paper);color:var(--ink);padding:calc(110 * var(--u)) 20px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .cw-head{position:relative;z-index:6;width:100%;max-width:calc(980 * var(--u));display:flex;flex-direction:column;align-items:center}
+  .cw-head .label{color:var(--mute-ink)}
+  .cw-h{margin-top:calc(22 * var(--u));font:500 max(calc(72 * var(--u)),34px)/1.04 var(--sans);letter-spacing:-.045em;text-wrap:balance}
+  .cw-h .cw-ph{position:relative;z-index:0;white-space:nowrap}
+  .cw-h .cw-ph::after{content:"";position:absolute;z-index:-1;left:-.04em;right:-.04em;bottom:.06em;height:.32em;border-radius:.06em;background:#f4f4f4;transform:scaleX(0);transform-origin:0 50%;opacity:0}
+  .cw-h .cw-ph.hit::after{animation:cw-mark 1.8s cubic-bezier(.5,0,.2,1)}
+  .cw-h .cw-ph.lit::after{transform:none;opacity:1}
+  @keyframes cw-mark{0%{transform:scaleX(0);opacity:1}28%{transform:scaleX(1);opacity:1}76%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+  .cw-lead{max-width:calc(640 * var(--u));margin-top:calc(22 * var(--u));font:500 max(calc(17 * var(--u)),15px)/1.5 var(--sans);color:var(--mute-ink);text-wrap:pretty}
+  .cw-beacon{position:relative;z-index:5;margin-top:calc(44 * var(--u));width:60px;height:60px}
+  .cw-tile{width:100%;height:100%;border-radius:18px;background:var(--ink);color:#f4f4f4;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,255,255,.55),0 18px 34px -12px rgba(0,0,0,.55)}
+  .cw-tile svg{width:28px;height:28px}
+  .cw-compose{position:relative;z-index:5;height:44px;width:100%;pointer-events:none}
+  .cw-cbox{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:14px;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);height:30px;padding:0 13px 0 5px;border-radius:999px;background:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.45);font:500 13px/1 var(--sans);white-space:nowrap;overflow:hidden;opacity:0;transform:scale(0);transform-origin:50% 0}
+  .cw-cbox .lab{flex:none;height:20px;padding:0 8px;border-radius:999px;background:var(--ink);color:#f4f4f4;font:600 11px/20px var(--sans)}
+  .cw-cbox .txt{overflow:hidden;text-overflow:ellipsis}
+  .cw-cbox .caret{flex:none;width:1.5px;height:14px;margin-left:-4px;background:var(--ink);animation:cw-blink 1s steps(1) infinite}
+  @keyframes cw-blink{50%{opacity:0}}
+  .cw-crowd{position:relative;z-index:2;align-self:stretch;margin:0 -20px;height:calc(470 * var(--u));min-height:320px;pointer-events:none}
+  .cw-pw{position:absolute;left:0;top:0}
+  .cw-pe{width:100%;height:100%;will-change:transform;transform-origin:50% 90%}
+  .cw-hp{position:relative;width:100%;height:100%}
+  .cw-pw img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 0;transition:opacity .45s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+  .cw-ok{position:absolute;left:62%;top:2%;width:24px;height:24px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2.5px #fff;display:grid;place-items:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+  .cw-ok svg{width:13px;height:13px}
+  .cw-pw.done .cw-ok{transform:scale(1)}
+  .cw-fx{position:absolute;z-index:3;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  .cw-tip{position:absolute;z-index:4;left:0;top:0;pointer-events:none;will-change:transform}
+  .cw-tbox{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:8px;min-height:36px;padding:7px 13px 7px 7px;border-radius:12px;background:#fff;box-shadow:0 18px 40px -16px rgba(0,0,0,.45),0 2px 6px -2px rgba(0,0,0,.14);font:600 13px/1.3 var(--sans);text-align:left;white-space:nowrap;opacity:0;transform:scale(0);transform-origin:var(--ax,50%) 100%}
+  .cw-tbox::after{content:"";position:absolute;left:var(--ax,50%);bottom:-5px;width:9px;height:9px;margin-left:-5px;background:#fff;transform:rotate(45deg)}
+  .cw-tbox.reply{font-weight:500}
+  .cw-tg{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font:600 12px/1 var(--sans)}
+  .cw-tg.q{background:#e4e4e4;color:var(--ink)}
+  .cw-tg.ok{background:var(--ink);color:#f4f4f4}
+  .cw-note{position:absolute;z-index:6;left:20px;bottom:14px;font:500 12px/1.3 var(--sans);color:var(--mute-ink);background:rgba(218,218,218,.85);padding:2px 6px;border-radius:4px}
+  @media (max-width:1099px){
+    .cw-h{font-size:max(calc(52 * var(--u)),34px)}
+    .cw-crowd{height:420px}
+  }
+  @media (max-width:760px){
+    .cw-head{width:100%}
+    .cw-h{font-size:calc(34 * var(--u))}
+    .cw-lead{max-width:100%;font-size:15px}
+    .cw-tbox{white-space:normal;width:max-content;max-width:min(250px, calc(100vw - 24px))}
+    .cw-crowd{height:360px}
+  }
+  @media (prefers-reduced-motion:reduce){.crowd-sec *{animation:none!important;transition:none!important}}
 
   /* ========== TRUST PANEL ========== */
   .trust{padding:0 calc(69 * var(--u)) calc(150 * var(--u))}
@@ -615,6 +666,19 @@
   <p class="sub">Производитель, упаковка, предзаказ и магазин под ключ.<br><span>Партию закупаем на деньги предзаказа.</span></p>
 </section>
 
+<section class="crowd-sec" id="crowd" aria-labelledby="crowd-h">
+  <div class="cw-head">
+    <p class="label">(Как это работает)</p>
+    <h2 class="cw-h" id="crowd-h"><span class="cw-ph p1">Вопросы подписчиков</span> превращаем <span class="cw-ph p2">в&nbsp;предзаказы</span></h2>
+    <p class="cw-lead">Подписчики и клиенты спрашивают, где купить то, чем ты пользуешься. Мы делаем этот товар под твоим именем, а ты показываешь образец и собираешь предзаказ ещё до закупки партии.</p>
+  </div>
+  <div class="cw-beacon" aria-hidden="true"><div class="cw-tile"><svg><use href="#i-mark"/></svg></div></div>
+  <div class="cw-compose" aria-hidden="true"><div class="cw-cbox"><span class="lab"></span><span class="txt"></span><i class="caret"></i></div></div>
+  <div class="cw-crowd" aria-hidden="true"></div>
+  <canvas class="cw-fx" aria-hidden="true"></canvas>
+  <p class="cw-note">Пример диалогов, а не реальные клиенты</p>
+</section>
+
 <section class="trust" aria-labelledby="trust-h">
   <div class="panel" id="panel">
     <div class="t-left">
@@ -914,5 +978,6 @@
 <script src="/home.js"></script>
 <script type="module" src="/scene.js"></script>
 <script type="module" src="/scroll.js"></script>
+<script type="module" src="/crowd.js"></script>
 </body>
 </html>
