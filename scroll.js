@@ -7,17 +7,29 @@
   ?rec=1 (запись всей страницы одним кадром): то же самое идёт по таймеру, а не по прокрутке.
   prefers-reduced-motion: ничего не двигается, всё сразу залито и досчитано.
   Скрытые состояния ставит только этот скрипт: если он не загрузится, страница показана целиком.
+  Появление разделов, кружки и счётчики работают на встроенных IntersectionObserver и Web Animations:
+  элемент сначала становится видимым, анимация только проигрывается поверх, поэтому в Safari ничего не остаётся скрытым.
+  Motion (/vendor) подгружается отдельно и нужен только для заливки манифеста при прокрутке.
 */
-import { animate, scroll, inView } from "/vendor/motion.min.js";
 
 const O = window.ownbox || {};
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rec = /[?&]rec=1\b/.test(location.search);
-const EASE = [0.23, 1, 0.32, 1];
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const u = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--u")) || 1;
+/* Calls cb once when el is `amount` visible */
+const seen = (el, cb, amount = 0.2) => {
+  if (!("IntersectionObserver" in window)) { cb(); return; }
+  const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); cb(); } }, { threshold: amount });
+  o.observe(el);
+};
+/* Shows el for good, then plays frames on top of it (the first frame holds during the delay) */
+const play = (el, frames, ms, delay = 0, easing = "cubic-bezier(.23,1,.32,1)") => {
+  el.style.opacity = ""; el.style.transform = "";
+  try { if (el.animate) el.animate(frames, { duration: ms, delay, easing, fill: "backwards" }); } catch (e) {}
+};
 
 /* ---------- Statement: one span per word ---------- */
 const say = $("#say");
@@ -50,7 +62,7 @@ const money = $("#money");
 function trustIn() {
   trustNums.forEach((el) => O.countUp ? O.countUp(el, +el.dataset.trustCount, 1400, 150) : null);
   discs.forEach((d, i) =>
-    animate(d, { scale: [0.4, 1], opacity: [0, 1] }, { duration: 0.55, delay: 0.1 + i * 0.07, ease: [0.3, 1.4, 0.6, 1] })
+    play(d, [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }], 550, 100 + i * 70, "cubic-bezier(.3,1.4,.6,1)")
   );
 }
 
@@ -69,7 +81,7 @@ if (reduce) {
     const t = (now - t0) / 1000;
     fill(clamp01((t - 1.3) / (4.2 - 1.3)));
     if (!trustDone && t >= 3.5) { trustDone = true; trustIn(); }
-    if (!liftDone && t >= 5.3 && money) { liftDone = true; animate(money, { y: [0, -6 * u()] }, { duration: 0.6, ease: EASE }); }
+    if (!liftDone && t >= 5.3 && money) { liftDone = true; try { money.animate([{ transform: "none" }, { transform: `translateY(${-6 * u()}px)` }], { duration: 600, easing: "cubic-bezier(.23,1,.32,1)", fill: "forwards" }); } catch (e) {} }
     if (scene) scene.style.transform = `translateY(${(t * 6).toFixed(1)}px)`;   // slow drift throughout
     if (t < 12) requestAnimationFrame(tick);
   })(t0);
@@ -86,7 +98,9 @@ if (reduce) {
   /* ---------- Statement fills as it scrolls through the viewport ---------- */
   if (say) {
     fill(0);
-    scroll((p) => fill(p), { target: say, offset: ["start 0.85", "end 0.45"] });
+    import("/vendor/motion.min.js")
+      .then((m) => m.scroll((p) => fill(p), { target: say, offset: ["start 0.85", "end 0.45"] }))
+      .catch(() => fill(1));
   }
 
   /* ---------- Trust panel ---------- */
@@ -94,7 +108,7 @@ if (reduce) {
   if (panel) {
     discs.forEach((d) => { d.style.opacity = "0"; d.style.transform = "scale(.4)"; });
     trustNums.forEach((el) => { el.textContent = "0"; });
-    inView(panel, () => { trustIn(); }, { amount: 0.35 });
+    seen(panel, trustIn, 0.35);
   }
 
   /* ---------- Sections below: gentle reveals ---------- */
@@ -103,12 +117,9 @@ if (reduce) {
     els = els.filter(Boolean);
     if (!trigger || !els.length) return;
     els.forEach((el) => prep(el, y));
-    inView(trigger, () => {
-      els.forEach((el, i) =>
-        animate(el, { opacity: [0, 1], y: [y, 0] }, { duration: 0.8, delay: i * each, ease: EASE })
-          .then(() => { el.style.transform = ""; })
-      );
-    }, { amount });
+    seen(trigger, () => {
+      els.forEach((el, i) => play(el, [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: "none" }], 800, i * each * 1000));
+    }, amount);
   }
 
   $$(".sec .head").forEach((h) => reveal(h, $$(".label, h2, .lead", h), 20, 0.08, 0.4));
@@ -133,12 +144,13 @@ if (reduce) {
     const finalHTML = b.innerHTML;
     const nf = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: dec, maximumFractionDigits: dec });
     b.textContent = nf.format(0) + suf;
-    inView(b, () => {
-      animate(0, end, {
-        duration: 1.4, delay: 0.15, ease: [0.16, 1, 0.3, 1],
-        onUpdate: (v) => { b.textContent = nf.format(v) + suf; },
-        onComplete: () => { b.innerHTML = finalHTML; },
-      });
-    }, { amount: 0.6 });
+    seen(b, () => {
+      const t0 = performance.now() + 150;
+      const step = (t) => {
+        const k = Math.min(1, Math.max(0, (t - t0) / 1400)), e = 1 - Math.pow(1 - k, 4);
+        if (k < 1) { b.textContent = nf.format(end * e) + suf; requestAnimationFrame(step); } else b.innerHTML = finalHTML;
+      };
+      requestAnimationFrame(step);
+    }, 0.6);
   });
 }

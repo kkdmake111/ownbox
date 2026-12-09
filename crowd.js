@@ -7,10 +7,10 @@
   Картинки и анимация запускаются, только когда блок подходит к экрану; вне экрана, на скрытой вкладке
   и по кнопке «Пауза» в герое (событие ownbox:motion) цикл стоит.
   prefers-reduced-motion и автотесты (navigator.webdriver): один неподвижный кадр.
+  Анимации на встроенных Web Animations (без Motion): так работает и в Safari. Конечное состояние
+  ставится сразу, анимация только проигрывается поверх; ошибка в кадре не останавливает толпу.
   Тексты пузырей заданы ниже константами и вставляются через textContent.
 */
-import { animate } from "/vendor/motion.min.js";
-
 const sec = document.getElementById("crowd");
 if (sec) init(sec);
 
@@ -26,7 +26,8 @@ function init(root) {
 
   const O = window.ownbox || {};
   const frozen = !!navigator.webdriver || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const A = frozen ? null : animate;
+  const SPRING = "cubic-bezier(.3,1.5,.5,1)";
+  const run = (el, frames, opts) => { if (frozen) return null; try { return el.animate ? el.animate(frames, opts) : null; } catch (e) { return null; } };
   const $ = (s) => root.querySelector(s);
   let seed = frozen ? 11 : (Math.random() * 1e9) | 0;
   const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -59,6 +60,7 @@ function init(root) {
     p.el.className = "cw-pw"; fit(p);
     p.img.src = PEEPS[(rnd() * PEEPS.length) | 0];
     p.img.style.opacity = restOpacity(p); p.img.style.transform = `scaleX(${p.dir})`;
+    p.pe.style.transform = `translate3d(${(p.px - p.w / 2).toFixed(1)}px,0,0)`;   /* spread out even before the first frame */
   }
   const head = (p) => [p.px, CT + p.top + p.h * 0.075 + p.bob];
 
@@ -74,16 +76,18 @@ function init(root) {
     b.append(t, document.createTextNode(text)); s.bw = b.offsetWidth;
   };
   const pop = (el, on) => {
-    if (A) A(el, { scale: on ? [0, 1] : [1, 0], opacity: on ? [0, 1] : [1, 0] }, on ? { type: "spring", stiffness: 420, damping: 22 } : { duration: 0.2 });
-    else { el.style.transform = `scale(${on ? 1 : 0})`; el.style.opacity = on ? "1" : "0"; }
+    el.style.transform = `scale(${on ? 1 : 0})`; el.style.opacity = on ? "1" : "0";
+    run(el, on ? [{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }] : [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(0)", opacity: 0 }],
+      on ? { duration: 380, easing: SPRING } : { duration: 200, easing: "ease-in" });
   };
   const flip = (s) => {
     const d = s.d, set = () => { s.box.className = "cw-tbox reply"; fill(s, "ok", d.rtag, d.reply); };
-    if (A) A(s.box, { rotateX: [0, 90] }, { duration: 0.14, ease: "easeIn" }).then(() => { set(); A(s.box, { rotateX: [-90, 0] }, { type: "spring", stiffness: 480, damping: 20 }); });
-    else set();
+    const a = run(s.box, [{ transform: "scale(1) rotateX(0deg)" }, { transform: "scale(1) rotateX(90deg)" }], { duration: 140, easing: "ease-in", fill: "forwards" });
+    const after = () => { if (a) a.cancel(); set(); run(s.box, [{ transform: "scale(1) rotateX(-90deg)" }, { transform: "scale(1) rotateX(0deg)" }], { duration: 360, easing: SPRING }); };
+    if (a && a.finished) a.finished.then(after, after); else after();
   };
-  const hop = (p) => { if (A) A(p.hp, { y: [0, -24, 0], scale: [1, 1.05, 1] }, { duration: 0.6, ease: [0.3, 0, 0.3, 1] }); };
-  const bump = (k) => { if (A) A(btile, { scale: [1, k, 1] }, { duration: 0.45, ease: [0.3, 0, 0.2, 1] }); };
+  const hop = (p) => { run(p.hp, [{ transform: "none" }, { transform: "translateY(-24px) scale(1.05)", offset: 0.45 }, { transform: "none" }], { duration: 600, easing: "cubic-bezier(.3,0,.3,1)" }); };
+  const bump = (k) => { run(btile, [{ transform: "scale(1)" }, { transform: `scale(${k})` }, { transform: "scale(1)" }], { duration: 450, easing: "cubic-bezier(.3,0,.2,1)" }); };
   const hit = (c) => { if (frozen) return; const e = $(".cw-h .cw-ph." + c); e.classList.remove("hit"); void e.offsetWidth; e.classList.add("hit"); };
 
   let side = 1, di = 0, nextAt = 0.6, comp = null;
@@ -201,11 +205,16 @@ function init(root) {
       tick(i / 60, 0, true); $(".cw-h .cw-ph.p1").classList.add("lit");
       addEventListener("resize", () => tick(i / 60, 0, true));
     } else {
-      animate(crowd, { opacity: [0, 1] }, { duration: 0.9 });
-      animate(btile, { scale: [0, 1] }, { type: "spring", stiffness: 300, damping: 16, delay: 0.3 });
+      run(crowd, [{ opacity: 0 }, { opacity: 1 }], { duration: 900 });
+      run(btile, [{ transform: "scale(0)" }, { transform: "scale(1)" }], { duration: 700, delay: 300, easing: SPRING, fill: "backwards" });
     }
   }
-  const loop = (ms) => { const dt = Math.min(0.25, Math.max(0, (ms - last) / 1000)); last = ms; now += dt; tick(now, dt, true); raf = requestAnimationFrame(loop); };
+  let failed = false;
+  const loop = (ms) => {
+    raf = requestAnimationFrame(loop);   /* scheduled first, so one bad frame never stops the crowd */
+    const dt = Math.min(0.25, Math.max(0, (ms - last) / 1000)); last = ms; now += dt;
+    try { tick(now, dt, true); } catch (e) { if (!failed) { failed = true; console.error("Ownbox crowd:", e); } }
+  };
   function sync() {
     const run = started && !frozen && visible && !paused && !document.hidden;
     if (run && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
@@ -213,7 +222,7 @@ function init(root) {
   }
   new IntersectionObserver(([en]) => {
     visible = en.isIntersecting;
-    if (visible && !started) build();
+    if (visible && !started) { try { build(); } catch (e) { console.error("Ownbox crowd:", e); } }
     sync();
   }, { rootMargin: "300px 0px" }).observe(root);
   addEventListener("ownbox:motion", (ev) => { paused = ev.detail.paused; sync(); });
