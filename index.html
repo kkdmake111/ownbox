@@ -12,8 +12,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ownbox: свой бренд для блогеров на Kaspi</title>
-<meta name="description" content="Запускаем товар блогера на Kaspi под его именем: находим производителя, делаем упаковку и магазин, партию закупаем после предзаказа.">
+<title>Ownbox: свой бренд на Kaspi для блогеров, экспертов и малого бизнеса</title>
+<meta name="description" content="Запускаем собственный товар на Kaspi под именем блогера, эксперта или малого бизнеса: находим производителя, делаем упаковку и магазин, партию закупаем после предзаказа.">
 <link rel="canonical" href="https://ownbox-kz.vercel.app/">
 <meta property="og:url" content="https://ownbox-kz.vercel.app/">
 <meta property="og:locale" content="ru_RU">
@@ -76,7 +76,7 @@
   {
    "@type": "Service",
    "@id": "https://ownbox-kz.vercel.app/#service",
-   "name": "Запуск собственного товара блогера на Kaspi",
+   "name": "Запуск собственного товара на Kaspi под именем заказчика",
    "serviceType": "Запуск бренда на маркетплейсе",
    "provider": {
     "@id": "https://ownbox-kz.vercel.app/#org"
@@ -85,7 +85,7 @@
     "@type": "Country",
     "name": "Казахстан"
    },
-   "description": "Находим производителя, делаем название и упаковку, открываем магазин на Kaspi на ИП блогера. Партию закупаем на деньги предзаказа.",
+   "description": "Находим производителя, делаем название и упаковку, открываем магазин на Kaspi на ИП заказчика. Партию закупаем на деньги предзаказа.",
    "offers": [
     {
      "@type": "Offer",
@@ -363,6 +363,13 @@
   .fees .ref{margin-top:16px}
 
   /* Categories and pilot */
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(14 * var(--u));margin-bottom:calc(14 * var(--u))}
+  .wcard{border:1px solid var(--line2);border-radius:calc(14 * var(--u));padding:calc(30 * var(--u));display:flex;flex-direction:column;gap:12px}
+  .wcard .no{font:500 13px/1 var(--sans);color:var(--mute)}
+  .wcard h3{margin-top:calc(26 * var(--u));font:640 max(calc(26 * var(--u)),20px)/1.05 var(--wide);font-stretch:118%;letter-spacing:-.03em;text-transform:uppercase}
+  .wcard p{color:#bdbdbd;font-size:max(calc(15 * var(--u)),15px);line-height:1.5}
+  .wlink{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:0 calc(30 * var(--u));border-radius:calc(14 * var(--u));background:var(--light);color:var(--ink);text-decoration:none;font-weight:600;font-size:max(calc(16 * var(--u)),15px)}
+  .wlink:hover{background:#fff}
   .casting{display:grid;grid-template-columns:1.3fr 1fr;gap:calc(14 * var(--u))}
   .ccard{border:1px solid var(--line2);border-radius:calc(14 * var(--u));padding:calc(30 * var(--u))}
   .types{display:flex;flex-wrap:wrap;gap:8px}
@@ -372,6 +379,7 @@
   .pilot{border-radius:calc(14 * var(--u));padding:calc(30 * var(--u));background:var(--light);color:var(--ink);display:flex;flex-direction:column;gap:22px;justify-content:space-between}
   .pilot h3{font:640 max(calc(28 * var(--u)),22px)/1.05 var(--wide);font-stretch:118%;letter-spacing:-.03em;text-transform:uppercase}
   .pilot p{margin-top:12px;color:#333;font-size:max(calc(15 * var(--u)),15px)}
+  .pilot .agree{margin-top:10px;max-width:420px;font-size:12px;color:#4a4a4a}
 
   /* FAQ */
   .faq{border-top:1px solid var(--line2)}
@@ -448,7 +456,9 @@
     .step:nth-child(-n+2){border-top:0}
     .step:nth-child(2n){border-left:1px solid var(--line)}
     .step h3{margin-top:28px}
-    .calc,.split,.casting{grid-template-columns:1fr}
+    .calc,.split,.casting,.who{grid-template-columns:1fr}
+    .wcard h3{margin-top:8px}
+    .wlink{padding:14px 20px}
     .kpis{grid-template-columns:1fr 1fr}
     .kpi{border-left:0;border-top:1px solid var(--line)}
     .kpi:nth-child(-n+2){border-top:0}
@@ -570,9 +580,7 @@
 
   <div class="h-about">
     <p class="label" data-in>(Что мы делаем)</p>
-    <p class="copy" data-in>Запускаем твой товар на Kaspi под твоим именем. Партию закупаем, когда подписчики уже оформили предзаказ.</p>
-    <a class="btn btn-black js-wa" data-wa="hero" href="#" data-in>Получить расчёт <span class="arr" aria-hidden="true">↗</span></a>
-    <p class="agree" data-in>Откроется WhatsApp. Пиши, если тебе есть 18 лет. Данные обрабатываем по <a href="/privacy.html">политике конфиденциальности</a>.</p>
+    <p class="copy" data-in>Запускаем твой товар на Kaspi под твоим именем. Партию закупаем, когда подписчики или клиенты уже оформили предзаказ.</p>
   </div>
 
   <div class="h-visual" id="visual" data-in="visual">
@@ -663,7 +671,7 @@
     <ol class="steps">
       <li class="step"><span class="no">(01)</span><h3>Идея</h3><p>Разбираем, о чём тебя спрашивает аудитория. Предлагаем 3 товара с расчётом прибыли.</p><span class="when">Неделя 1</span></li>
       <li class="step"><span class="no">(02)</span><h3>Образцы</h3><p>Заказываем образцы у нескольких производителей. Ты выбираешь лучший, мы делаем название и упаковку.</p><span class="when">Недели 2–3</span></li>
-      <li class="step"><span class="no">(03)</span><h3>Предзаказ</h3><p>Ты показываешь товар в сторис, подписчики оформляют предзаказ, и мы видим спрос ещё до закупки.</p><span class="when">Неделя 4</span></li>
+      <li class="step"><span class="no">(03)</span><h3>Предзаказ</h3><p>Ты показываешь товар в сторис или своим клиентам, они оформляют предзаказ, и мы видим спрос ещё до закупки.</p><span class="when">Неделя 4</span></li>
       <li class="step"><span class="no">(04)</span><h3>Запуск</h3><p>Закупаем партию, отправляем заказы и открываем магазин на Kaspi. Отчёт о продажах присылаем раз в неделю.</p><span class="when">Недели 5–8</span></li>
     </ol>
   </div>
@@ -719,7 +727,7 @@
     </div>
     <div class="kpis">
       <div class="kpi"><small>Выручка партии</small><b data-count="2.26" data-dec="2" data-suffix=" млн&nbsp;₸">2,26 млн&nbsp;₸</b><span>300 шт.: 120 по предзаказу и 180 на Kaspi</span></div>
-      <div class="kpi hl"><small>Прибыль блогера</small><b data-count="706" data-suffix=" тыс.&nbsp;₸">706 тыс.&nbsp;₸</b><span>31% выручки, после всех расходов</span></div>
+      <div class="kpi hl"><small>Твоя прибыль</small><b data-count="706" data-suffix=" тыс.&nbsp;₸">706 тыс.&nbsp;₸</b><span>31% выручки, после всех расходов</span></div>
       <div class="kpi"><small>С одной продажи на Kaspi</small><b data-count="2490" data-suffix="&nbsp;₸">2&nbsp;490&nbsp;₸</b><span>из 8&nbsp;000&nbsp;₸ цены</span></div>
       <div class="kpi"><small>Предзаказ покрывает закупку</small><b class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Да</b><span>816 тыс.&nbsp;₸ с предзаказа на партию за 810 тыс.&nbsp;₸</span></div>
     </div>
@@ -734,10 +742,10 @@
     <div class="board">
       <div class="board-head">
         <h3>Таблица запусков</h3>
-        <p>Здесь будет выручка каждого бренда Ownbox, подтверждённая выпиской из Kaspi Магазина. Публикуем только с согласия блогера.</p>
+        <p>Здесь будет выручка каждого бренда Ownbox, подтверждённая выпиской из Kaspi Магазина. Публикуем только с согласия владельца бренда.</p>
       </div>
       <table>
-        <thead><tr><th scope="col">№</th><th scope="col">Бренд и блогер</th><th scope="col" class="r">Выручка за 30 дней</th><th scope="col" class="r">Рост за месяц</th></tr></thead>
+        <thead><tr><th scope="col">№</th><th scope="col">Бренд и владелец</th><th scope="col" class="r">Выручка за 30 дней</th><th scope="col" class="r">Рост за месяц</th></tr></thead>
         <tbody>
           <tr><td class="rank">01</td><td class="free">Свободно</td><td class="r"><span class="sk w-s" aria-hidden="true"></span><span class="sr">нет данных</span></td><td class="r"><span class="sk w-xs" aria-hidden="true"></span><span class="sr">нет данных</span></td></tr>
           <tr><td class="rank">02</td><td class="free">Свободно</td><td class="r"><span class="sk w-s" aria-hidden="true"></span><span class="sr">нет данных</span></td><td class="r"><span class="sk w-xs" aria-hidden="true"></span><span class="sr">нет данных</span></td></tr>
@@ -774,7 +782,7 @@
         <ul>
           <li>Выбираешь товар из готовых вариантов</li>
           <li>Утверждаешь название и упаковку</li>
-          <li>Рассказываешь о товаре в своём блоге</li>
+          <li>Рассказываешь о товаре своим подписчикам или клиентам</li>
           <li>Получаешь выручку от Kaspi на свой счёт</li>
         </ul>
       </div>
@@ -821,7 +829,14 @@
 <section class="sec hair" aria-labelledby="cat-h">
   <div class="wrap">
     <div class="head">
-      <div><p class="label">(06) Категории</p><h2 class="h" id="cat-h">С чем работаем</h2></div>
+      <div><p class="label">(06) Для кого</p><h2 class="h" id="cat-h">С кем и с чем работаем</h2></div>
+      <p class="lead">Нужен не блог, а люди, которые тебе доверяют и готовы купить заранее.</p>
+    </div>
+    <div class="who">
+      <div class="wcard"><span class="no">(A)</span><h3>Блогеры</h3><p>Подписчики спрашивают, чем ты пользуешься. Делаем товар, о котором они уже спрашивают.</p></div>
+      <div class="wcard"><span class="no">(B)</span><h3>Эксперты</h3><p>Мастер, тренер, косметолог, преподаватель. Клиенты доверяют твоим советам, значит, купят и товар под твоим именем.</p></div>
+      <div class="wcard"><span class="no">(C)</span><h3>Малый бизнес</h3><p>Салон, студия, школа или магазин с базой клиентов. Предзаказ собираем через рассылку, чат или на кассе.</p></div>
+      <a class="wlink" href="/experts.html">Для экспертов и бизнеса: как это работает <span class="arr" aria-hidden="true">↗</span></a>
     </div>
     <div class="casting">
       <div class="ccard">
@@ -835,10 +850,13 @@
       </div>
       <div class="pilot">
         <div>
-          <h3>Набираем 3 блогеров в пилот</h3>
+          <h3>Набираем 3 участников в пилот</h3>
           <p>Цену для участников пилота называем на созвоне и фиксируем в договоре. Взамен просим честный отзыв и разрешение показать кейс. Отзыв публикуем с пометкой, что запуск был в пилоте.</p>
         </div>
-        <div><a class="btn btn-black js-wa" data-wa="pilot" href="#">Записаться в пилот <span class="arr" aria-hidden="true">↗</span></a></div>
+        <div>
+          <a class="btn btn-black js-wa" data-wa="pilot" href="#">Записаться в пилот <span class="arr" aria-hidden="true">↗</span></a>
+          <p class="agree">Откроется WhatsApp. Пиши, если тебе есть 18 лет. Данные обрабатываем по <a href="/privacy.html">политике конфиденциальности</a>.</p>
+        </div>
       </div>
     </div>
   </div>

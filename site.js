@@ -4,8 +4,10 @@
 (function () {
   var y = document.getElementById("y");
   if (y) y.textContent = new Date().getFullYear();
+  /* A page can set its own first message: <body data-wa-msg="…"> */
+  var msg = document.body.getAttribute("data-wa-msg") || "Привет! Хочу расчёт прибыли для своего бренда.";
   document.querySelectorAll(".js-wa").forEach(function (a) {
-    a.href = "https://wa.me/77777766917?text=" + encodeURIComponent("Привет! Хочу расчёт прибыли для своего бренда.");
+    a.href = "https://wa.me/77777766917?text=" + encodeURIComponent(msg);
     a.target = "_blank"; a.rel = "noopener";
     a.addEventListener("click", function () {
       try {
